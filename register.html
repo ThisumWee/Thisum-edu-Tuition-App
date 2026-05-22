@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration - THISUM Education</title>
+    <link rel="stylesheet" href="style.css"> <style>
+        /* Registration පිටුවට විතරක් අදාළ වන විශේෂ Dark Styles */
+        body.auth-body {
+            background-color: #0b0d17;
+            color: #fff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .auth-container {
+            background-color: #111424;
+            border: 1px solid #232946;
+            padding: 40px;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+        }
+        .auth-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .auth-header h2 {
+            margin: 0;
+            color: #fff;
+            font-size: 28px;
+        }
+        .auth-header p {
+            color: #8da2fb;
+            margin: 5px 0 0 0;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #232946;
+            background-color: #0b0d17;
+            color: #fff;
+            font-size: 15px;
+            box-sizing: border-box;
+            transition: 0.3s;
+        }
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+        }
+        .auth-btn {
+            width: 100%;
+            padding: 14px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+        .auth-btn:hover {
+            background-color: #218838;
+            box-shadow: 0 4px 12px rgba(40, 167, 69, 0.2);
+        }
+        .auth-footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #94a3b8;
+        }
+        .auth-footer a {
+            color: #4f46e5;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body class="auth-body">
+
+    <div class="auth-container">
+        <div class="auth-header">
+            <h2>Sign Up</h2>
+            <p>Create your THISUM Edu account</p>
+        </div>
+
+        <form id="registerForm">
+            <div class="form-group">
+                <label for="fullName">Full Name (සම්පූර්ණ නම)</label>
+                <input type="text" id="fullName" placeholder="E.g., Kamal Perera" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address (ඊමේල් ලිපිනය)</label>
+                <input type="email" id="email" placeholder="name@example.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="enrolledSubject">Select Subject (විෂය තෝරන්න)</label>
+                <select id="enrolledSubject" required>
+                    <option value="" disabled selected>Choose your class...</option>
+                    <option value="O/L ICT">O/L ICT</option>
+                    <option value="O/L Sinhala">O/L Sinhala</option>
+                    <option value="Both Subjects">Both Subjects (ICT & Sinhala)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password (රහස් පදය)</label>
+                <input type="password" id="password" placeholder="Minimum 6 characters" required>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password (රහස් පදය නැවත ඇතුළත් කරන්න)</label>
+                <input type="password" id="confirmPassword" placeholder="Repeat your password" required>
+            </div>
+
+            <button type="submit" class="auth-btn">🚀 Create Account</button>
+        </form>
+
+        <div class="auth-footer">
+            Already have an account? <a href="login.html">Login Here</a>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault(); // ෆෝම් එක Submit වෙද්දී පිටුව Refresh වීම වැළැක්වීම
+
+            // ෆීල්ඩ්ස් වල තියෙන දත්ත ටික ලබා ගැනීම
+            const fullName = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const enrolledSubject = document.getElementById('enrolledSubject').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            // 1. Password දෙක සමානද කියා පරික්ෂා කිරීම 🎯
+            if (password !== confirmPassword) {
+                alert("⚠️ ඇතුළත් කළ Password දෙක එකිනෙකට සමාන නොවේ! කරුණාකර නැවත පරීක්ෂා කරන්න.");
+                return;
+            }
+
+            // 2. Password එකේ දිග පරීක්ෂා කිරීම (අවම 6ක්)
+            if (password.length < 6) {
+                alert("⚠️ රහස් පදය සඳහා අවම වශයෙන් අකුරු/ඉලක්කම් 6ක්වත් තිබිය යුතුය.");
+                return;
+            }
+
+            try {
+                // Backend API එකට දත්ත යැවීම
+                const response = await fetch('http://localhost:3000/api/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        fullName,
+                        email,
+                        enrolledSubject,
+                        password
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    alert("🎉 ලියාපදිංචි වීම සාර්ථකයි! කරුණාකර දැන් ලොගින් වන්න.");
+                    window.location.href = 'login.html'; // සාර්ථක නම් Login පිටුවට යවනවා
+                } else {
+                    // Backend එකෙන් එන වැරදි පෙන්වීම (උදා: Email already registered)
+                    alert("❌ " + (data.error || "ලියාපදිංචි වීමට නොහැකි විය."));
+                }
+
+            } catch (error) {
+                console.error("Registration Error:", error);
+                alert("🌐 සර්වර් එක සමඟ සම්බන්ධ වීමට නොහැකි විය. ඔබේ Backend Server එක Run කර ඇත්දැයි බලන්න.");
+            }
+        });
+    </script>
+</body>
+</html>

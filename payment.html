@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monthly Tuition Fee Payment</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .payment-container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 450px;
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 25px;
+        }
+        .bank-details {
+            background-color: #e9ecef;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        label {
+            font-weight: 600;
+            color: #555;
+            display: block;
+            margin-bottom: 5px;
+        }
+        select, input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            background-color: #28a745;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        .back-btn {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            color: #007bff;
+            text-decoration: none;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="payment-container">
+    <h2>Upload Bank Slip</h2>
+
+    <div class="bank-details">
+        <strong>Bank Account Details For Payment:</strong><br>
+        • Bank: BOC (People's Bank)<br>
+        • Account Name: THISUM Education<br>
+        • Account Number: 123456789<br>
+        <small style="color: red;">*සල්ලි දමා එම Slip පතෙහි පැහැදිලි ඡායාරූපයක් Upload කරන්න.</small>
+    </div>
+
+    <form id="paymentForm" enctype="multipart/form-data">
+        <label for="payMonth">Select Month:</label>
+        <select id="payMonth" required>
+            <option value="May">May 2026</option>
+            <option value="June">June 2026</option>
+            <option value="July">July 2026</option>
+        </select>
+
+        <label for="slipFile">Upload Your Slip (Image):</label>
+        <input type="file" id="slipFile" accept="image/*" required>
+
+        <button type="submit">Submit Payment</button>
+    </form>
+
+    <a href="dashboard.html" class="back-btn">Go Back to Dashboard</a>
+</div>
+
+<script>
+    document.getElementById('paymentForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const month = document.getElementById('payMonth').value;
+        const fileInput = document.getElementById('slipFile');
+        
+        // Login වෙද්දී LocalStorage එකේ සේව් වුණු Student ID සහ නම ගන්නවා
+        const studentId = localStorage.getItem('studentId') || "GUEST_USER"; 
+        const studentName = localStorage.getItem('studentName') || "Anonymous";
+
+        const formData = new FormData();
+        formData.append('month', month);
+        formData.append('slip', fileInput.files[0]);
+        formData.append('studentId', studentId);
+        formData.append('studentName', studentName);
+
+        try {
+            const response = await fetch('http://localhost:3000/api/payments/upload', {
+                method: 'POST',
+                body: formData
+            });
+
+            const data = await response.json();
+            
+            if (response.status === 201) {
+                alert("Success: " + data.message);
+                window.location.href = 'dashboard.html'; // Slip එක දැම්මට පස්සේ ආයෙත් Dashboard එකට එක්කන් යනවා
+            } else {
+                alert("Error: " + data.error);
+            }
+        } catch (error) {
+            console.error("Error:", error);
+            alert("ਸර්වර් එකට සම්බන්ධ වෙන්න බැරි වුණා!");
+        }
+    });
+</script>
+
+</body>
+</html>

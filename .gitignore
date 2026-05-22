@@ -1,0 +1,12 @@
+# Dependencies (මේකෙන් node_modules එක GitHub යන එක වළක්වනවා)
+node_modules/
+
+# Uploads (ළමයි දාන payment slips ටික GitHub එකට යන්න ඕන නැති නිසා)
+uploads/
+
+# Environment Variables (පස්සේ කාලෙක secret keys දාන .env ෆයිල් එකක් හැදුවොත් ඒක ආරක්ෂා කරන්න)
+.env
+
+# OS Files
+.DS_Store
+Thumbs.db

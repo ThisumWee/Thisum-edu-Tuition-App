@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THISUM Education - Learn ICT & Sinhala</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">THISUM<span>Education</span></div>
+        <ul>
+            <li><a href="#" class="active">Home</a></li>
+            <li><a href="#subjects">ICT</a></li>
+            <li><a href="#subjects">Sinhala</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="login.html" class="nav-btn">Login</a></li>
+            <li><a href="#" class="nav-btn register-nav-btn" onclick="openModal()" style="background-color: #28a745; margin-left: 5px;">Register</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Learn ICT & Sinhala <br><span class="highlight">Smarter</span></h1>
+            <p>
+                Premium online classes, comprehensive notes, interactive MCQ quizzes, and smart learning tools tailored for your academic success.
+            </p>
+            <button class="cta-btn" onclick="openModal()">Join Now</button>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1000" alt="Students learning">
+        </div>
+    </section>
+
+    <section id="subjects" class="subjects">
+        <h2>Our Main Subjects</h2>
+        <p class="section-subtitle">Excellence driven subject coverage for maximum results</p>
+        <div class="cards">
+            <div class="card">
+                <div class="card-icon">💻</div>
+                <h3>ICT</h3>
+                <p>Programming, data structures, theory, and intensive practical lessons tailored for top grades.</p>
+                <a href="#" class="card-link" onclick="openModal()">Explore Syllabus &rarr;</a>
+            </div>
+            <div class="card">
+                <div class="card-icon">✍️</div>
+                <h3>Sinhala</h3>
+                <p>Advanced grammar, classical literature appreciation, and targeted exam question preparation.</p>
+                <a href="#" class="card-link" onclick="openModal()">Explore Syllabus &rarr;</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="features">
+        <h2>Why Choose Us?</h2>
+        <p class="section-subtitle">We provide a complete digital ecosystem for modern students</p>
+        <div class="cards">
+            <div class="card feature-card">
+                <div class="feature-icon">🎥</div>
+                <h3>Live Classes</h3>
+                <p>High-quality interactive live sessions with instant doubt clearing.</p>
+            </div>
+            <div class="card feature-card">
+                <div class="feature-icon">📚</div>
+                <h3>Premium Notes</h3>
+                <p>Downloadable structured PDF summaries and lesson guides.</p>
+            </div>
+            <div class="card feature-card">
+                <div class="feature-icon">⏱️</div>
+                <h3>MCQ Quizzes</h3>
+                <p>Real-time online tests with automated scoring and analytics.</p>
+            </div>
+        </div>
+    </section>
+
+    <div id="joinModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2>Register for Classes</h2>
+            <p>Fill in your details to reserve your seat for the upcoming batch.</p>
+            
+            <form onsubmit="handleSubmit(event)">
+                <input type="text" placeholder="Your Full Name" required>
+                <input type="email" placeholder="Email Address" required>
+                
+                <select required>
+                    <option value="" disabled selected>Select Your Subject</option>
+                    <option value="O/L ICT">O/L ICT</option>
+                    <option value="O/L Sinhala">O/L Sinhala</option>
+                    <option value="Both Subjects">Both Subjects</option>
+                </select>
+                
+                <input type="password" placeholder="Create Password (අවම 6ක්)" required style="width: 100%; padding: 10px; margin: 8px 0; border-radius: 4px; border: 1px solid #ccc; box-sizing: border-box;">
+                <input type="password" placeholder="Confirm Password (රහස් පදය නැවතත්)" required style="width: 100%; padding: 10px; margin: 8px 0; border-radius: 4px; border: 1px solid #ccc; box-sizing: border-box;">
+
+                <button type="submit" class="submit-btn">Submit Registration</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 THISUM Education. All Rights Reserved.</p>
+    </footer>
+
+   <script>
+    function openModal() { document.getElementById("joinModal").style.display = "flex"; }
+    function closeModal() { document.getElementById("joinModal").style.display = "none"; }
+
+    async function handleSubmit(event) {
+        event.preventDefault();
+        
+        // Form Elements වලින් දත්ත නිවැරදිව ලබා ගැනීම
+        const fullName = event.target.elements[0].value.trim();
+        const email = event.target.elements[1].value.trim();
+        const enrolledSubject = event.target.elements[2].value;
+        const password = event.target.elements[3].value;
+        const confirmPassword = event.target.elements[4].value;
+
+        // 1. Password දෙක සමානද කියා Frontend එකෙන්ම Check කිරීම 🎯
+        if (password !== confirmPassword) {
+            alert("⚠️ 𩩮තුළත් කළ Password දෙක සමාන නැත! කරුණාකර නැවත පරීක්ෂා කරන්න.");
+            return;
+        }
+
+        // 2. Password එකේ දිග පරීක්ෂා කිරීම
+        if (password.length < 6) {
+            alert("⚠️ Password එක සඳහා අවම වශයෙන් අකුරු/ඉලක්කම් 6ක්වත් තිබිය යුතුය.");
+            return;
+        }
+
+        // Node.js Backend එක වෙත ළමයා හදපු අලුත් password එකත් සමඟ දත්ත යැවීම
+        try {
+            const response = await fetch('http://localhost:3000/api/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ fullName, email, enrolledSubject, password }) // 👈 password එක මෙතනින් යනවා
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+                alert("🎉 Registration Successful! දැන් ඔයා ඇතුළත් කරපු Password එක පාවිච්චි කරලා ලොගින් වෙන්න.");
+                closeModal();
+                window.location.href = 'login.html'; // කෙලින්ම Login පිටුවට ලින්ක් කරනවා
+            } else {
+                alert("❌ Error: " + (data.error || "ලියාපදිංචි වීමට නොහැකි විය."));
+            }
+        } catch (error) {
+            console.error("Error:", error);
+            alert("🌐 සර්වර් එක ක්‍රියාත්මක නැත! කරුණාකර Backend Server එක Run කර ඇතිදැයි බලන්න.");
+        }
+    }
+    </script>
+    
+</body>
+</html>
