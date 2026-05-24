@@ -116,6 +116,19 @@
             </div>
 
             <div class="form-group">
+                <label for="studentGrade">Select Grade (ශ්‍රේණිය තෝරන්න)</label>
+                <select id="studentGrade" required>
+                    <option value="" disabled selected>Choose your grade...</option>
+                    <option value="Grade 6">Grade 6</option>
+                    <option value="Grade 7">Grade 7</option>
+                    <option value="Grade 8">Grade 8</option>
+                    <option value="Grade 9">Grade 9</option>
+                    <option value="Grade 10">Grade 10</option>
+                    <option value="Grade 11">Grade 11</option>
+                </select>
+            </div>
+
+            <div class="form-group">
                 <label for="enrolledSubject">Select Subject (විෂය තෝරන්න)</label>
                 <select id="enrolledSubject" required>
                     <option value="" disabled selected>Choose your class...</option>
@@ -150,11 +163,15 @@
             // ෆීල්ඩ්ස් වල තියෙන දත්ත ටික ලබා ගැනීම
             const fullName = document.getElementById('fullName').value.trim();
             const email = document.getElementById('email').value.trim();
+            
+            // 🎯 අලුත් Grade ෆීල්ඩ් එකේ අගය ලබා ගැනීම
+            const grade = document.getElementById('studentGrade').value;
+            
             const enrolledSubject = document.getElementById('enrolledSubject').value;
             const password = document.getElementById('password').value;
             const confirmPassword = document.getElementById('confirmPassword').value;
 
-            // 1. Password දෙක සමානද කියා පරික්ෂා කිරීම 🎯
+            // 1. Password දෙක සමානද කියා පරික්ෂා කිරීම
             if (password !== confirmPassword) {
                 alert("⚠️ ඇතුළත් කළ Password දෙක එකිනෙකට සමාන නොවේ! කරුණාකර නැවත පරීක්ෂා කරන්න.");
                 return;
@@ -176,6 +193,7 @@
                     body: JSON.stringify({
                         fullName,
                         email,
+                        grade, // 🎯 Backend එකේ සේව් වෙන්න 'grade' එකත් යැව්වා
                         enrolledSubject,
                         password
                     })
@@ -197,5 +215,8 @@
             }
         });
     </script>
+
+    <script src="register.js"></script>
+
 </body>
 </html>

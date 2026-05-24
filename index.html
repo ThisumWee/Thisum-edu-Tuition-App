@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>THISUM Education - Learn ICT & Sinhala</title>
+    <title>THISUM Education</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,7 +17,7 @@
             <li><a href="#subjects">Sinhala</a></li>
             <li><a href="#features">Features</a></li>
             <li><a href="login.html" class="nav-btn">Login</a></li>
-            <li><a href="#" class="nav-btn register-nav-btn" onclick="openModal()" style="background-color: #28a745; margin-left: 5px;">Register</a></li>
+            <li><a href="register.html" class="nav-btn register-nav-btn" onclick="openModal()" style="background-color: #28a745; margin-left: 5px;">Register</a></li>
         </ul>
     </nav>
 
@@ -26,7 +27,7 @@
             <p>
                 Premium online classes, comprehensive notes, interactive MCQ quizzes, and smart learning tools tailored for your academic success.
             </p>
-            <button class="cta-btn" onclick="openModal()">Join Now</button>
+            <button class="cta-btn" onclick="window.location.href='register.html'">Join Now</button>
         </div>
         <div class="hero-image">
             <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1000" alt="Students learning">
@@ -34,20 +35,20 @@
     </section>
 
     <section id="subjects" class="subjects">
-        <h2>Our Main Subjects</h2>
+        <h2>අපගේ ප්‍රධාන විෂයන්</h2>
         <p class="section-subtitle">Excellence driven subject coverage for maximum results</p>
         <div class="cards">
             <div class="card">
                 <div class="card-icon">💻</div>
-                <h3>ICT</h3>
+                <h3>තොරතුරු හා සන්නිවේදන තාක්ෂණය</h3>
                 <p>Programming, data structures, theory, and intensive practical lessons tailored for top grades.</p>
-                <a href="#" class="card-link" onclick="openModal()">Explore Syllabus &rarr;</a>
+                <a href="register.html" class="card-link" onclick="openModal()">Explore Syllabus &rarr;</a>
             </div>
             <div class="card">
                 <div class="card-icon">✍️</div>
-                <h3>Sinhala</h3>
+                <h3>සිංහල</h3>
                 <p>Advanced grammar, classical literature appreciation, and targeted exam question preparation.</p>
-                <a href="#" class="card-link" onclick="openModal()">Explore Syllabus &rarr;</a>
+                <a href="register.html" class="card-link" onclick="openModal()">Explore Syllabus &rarr;</a>
             </div>
         </div>
     </section>
@@ -83,6 +84,29 @@
             <form onsubmit="handleSubmit(event)">
                 <input type="text" placeholder="Your Full Name" required>
                 <input type="email" placeholder="Email Address" required>
+    
+                <select id="studentGrade" required style="width: 100%; padding: 10px; margin: 8px 0; border-radius: 4px; border: 1px solid #ccc; box-sizing: border-box;">
+                    <option value="" disabled selected>Select Your Grade (ශ්‍රේණිය)</option>
+                    <option value="Grade 6">Grade 6</option>
+                    <option value="Grade 7">Grade 7</option>
+                    <option value="Grade 8">Grade 8</option>
+                    <option value="Grade 9">Grade 9</option>
+                    <option value="Grade 10">Grade 10</option>
+                    <option value="Grade 11">Grade 11</option>
+                </select>
+    
+                 <select id="studentSubject" required>
+                    <option value="" disabled selected>Select Your Subject (විෂයය)</option>
+                    <option value="ICT">ICT</option>
+                    <option value="Sinhala">Sinhala</option>
+                    <option value="Both Subjects">Both Subjects</option>
+                </select>
+    
+                <input type="password" placeholder="Create Password (අවම 6ක්)" required style="width: 100%; padding: 10px; margin: 8px 0; border-radius: 4px; border: 1px solid #ccc; box-sizing: border-box;">
+                <input type="password" placeholder="Confirm Password (රහස් පදය නැවතත්)" required style="width: 100%; padding: 10px; margin: 8px 0; border-radius: 4px; border: 1px solid #ccc; box-sizing: border-box;">
+
+                <button type="submit" class="submit-btn">Submit Registration</button>
+            </form>
                 
                 <select required>
                     <option value="" disabled selected>Select Your Subject</option>
@@ -99,59 +123,144 @@
         </div>
     </div>
 
-    <footer>
-        <p>© 2026 THISUM Education. All Rights Reserved.</p>
-    </footer>
-
    <script>
     function openModal() { document.getElementById("joinModal").style.display = "flex"; }
     function closeModal() { document.getElementById("joinModal").style.display = "none"; }
 
     async function handleSubmit(event) {
-        event.preventDefault();
-        
-        // Form Elements වලින් දත්ත නිවැරදිව ලබා ගැනීම
+    event.preventDefault();
+    
+         // Form Elements වලින් දත්ත නිවැරදිව ලබා ගැනීම (පිළිවෙලට අනුව)
         const fullName = event.target.elements[0].value.trim();
         const email = event.target.elements[1].value.trim();
-        const enrolledSubject = event.target.elements[2].value;
-        const password = event.target.elements[3].value;
-        const confirmPassword = event.target.elements[4].value;
+        const grade = event.target.elements[2].value;           // 👈 අලුතින් ගත්තු Grade එක
+        const enrolledSubject = event.target.elements[3].value; // 👈 දැන් මේක 3 වෙනි තැනට එනවා
+        const password = event.target.elements[4].value;
+        const confirmPassword = event.target.elements[5].value;
 
-        // 1. Password දෙක සමානද කියා Frontend එකෙන්ම Check කිරීම 🎯
         if (password !== confirmPassword) {
-            alert("⚠️ 𩩮තුළත් කළ Password දෙක සමාන නැත! කරුණාකර නැවත පරීක්ෂා කරන්න.");
+            alert("⚠️ ඇතුළත් කළ Password දෙක සමාන නැත!");
             return;
         }
 
-        // 2. Password එකේ දිග පරීක්ෂා කිරීම
         if (password.length < 6) {
             alert("⚠️ Password එක සඳහා අවම වශයෙන් අකුරු/ඉලක්කම් 6ක්වත් තිබිය යුතුය.");
             return;
         }
 
-        // Node.js Backend එක වෙත ළමයා හදපු අලුත් password එකත් සමඟ දත්ත යැවීම
         try {
             const response = await fetch('http://localhost:3000/api/register', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ fullName, email, enrolledSubject, password }) // 👈 password එක මෙතනින් යනවා
+                // 🎯 Node.js Backend එකට 'grade' එකත් එකතු කරලා යවනවා:
+                body: JSON.stringify({ fullName, email, grade, enrolledSubject, password }) 
             });
 
             const data = await response.json();
 
             if (response.ok) {
-                alert("🎉 Registration Successful! දැන් ඔයා ඇතුළත් කරපු Password එක පාවිච්චි කරලා ලොගින් වෙන්න.");
+                alert("🎉 Registration Successful!");
                 closeModal();
-                window.location.href = 'login.html'; // කෙලින්ම Login පිටුවට ලින්ක් කරනවා
+                window.location.href = 'login.html';
             } else {
-                alert("❌ Error: " + (data.error || "ලියාපදිංචි වීමට නොහැකි විය."));
+                alert("❌ Error: " + (data.error || "ලියාපදිංචි වීමට..." ));
             }
         } catch (error) {
-            console.error("Error:", error);
-            alert("🌐 සර්වර් එක ක්‍රියාත්මක නැත! කරුණාකර Backend Server එක Run කර ඇතිදැයි බලන්න.");
+                console.error("Error:", error);
+            alert("🌐 සර්වර් එක ක්‍රියාත්මක නැත!");
         }
     }
     </script>
     
+    <section class="teachers-section">
+    <h2 class="teachers-main-title">Our Expert Teachers</h2>
+    <p class="teachers-subtitle">Learn from the best educators in the island</p>
+    
+    <div class="teachers-grid-container">
+        
+        <div class="teacher-premium-card">
+            <div class="teacher-image-wrapper">
+                <img src="https://via.placeholder.com/150" alt="Mr. Keerthi Weerarathna" class="teacher-avatar">
+            </div>
+            <div class="teacher-info-content">
+                <h3>Mr. Keerthi Weerarathna</h3>
+                <span class="teacher-subject-badge sinhala-badge">Sinhala</span>
+                <span class="teacher-subject-badge commerce-badge">Commerce</span>
+                <p class="teacher-description">Years of experience in producing island-best results with effective learning methods.</p>
+            </div>
+        </div>
+
+        <div class="teacher-premium-card">
+            <div class="teacher-image-wrapper">
+                <img src="assets/thisum.png" alt="Mr. Thisum Weerarathna" class="teacher-avatar">
+            </div>
+            <div class="teacher-info-content">
+                <h3>Mr. Thisum Weerarathna</h3>
+                <span class="teacher-subject-badge ict-badge">ICT</span>
+                <p class="teacher-description">Specialized in advanced theory and practical frameworks to master modern tech concepts.</p>
+            </div>
+        </div>
+
+    </div>
+    </section>
+
+    <footer class="professional-footer">
+        <div class="footer-top-container">
+        
+        <div class="footer-brand-section">
+            <h2 class="footer-logo">THISUM <span>Education</span></h2>
+            <p class="footer-tagline">🔥 විශිෂ්ටත්වය අපගේ එකම අරමුණයි!</p>
+            <p class="footer-subtag">🎓 ශ්‍රී ලංකාවේ #1 ආදර්ශමත් අධ්‍යාපන ආයතනය</p>
+        </div>
+
+        <div class="footer-links-section">
+            <h3><i class="fa-solid fa-link"></i> Quick Links</h3>
+            <ul>
+                <li><a href="index.html"><i class="fa-solid fa-angle-right"></i> Home</a></li>
+                <li><a href="#about-us"><i class="fa-solid fa-angle-right"></i> About Us</a></li>
+                <li><a href="login.html"><i class="fa-solid fa-angle-right"></i> Student Review</a></li>
+                <li><a href="contact.html"><i class="fa-solid fa-angle-right"></i> Contact Us</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-links-section">
+            <h3><i class="fa-brands fa-telegram"></i> Telegram Channels</h3>
+            <ul>
+                <li><a href="#" target="_blank"><i class="fa-solid fa-angle-right"></i> 2025 O/L Channel</a></li>
+                <li><a href="#" target="_blank"><i class="fa-solid fa-angle-right"></i> 2026 O/L Channel</a></li>
+                <li><a href="#" target="_blank"><i class="fa-solid fa-angle-right"></i> 2027 O/L Channel</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-contact-section">
+            <h3><i class="fa-solid fa-envelope-open-text"></i> Contact Us</h3>
+            <ul class="contact-list">
+                <li><i class="fa-solid fa-envelope"></i> <a href="mailto:info@thisumedu.com">info@thisumedu.com</a></li>
+                <li><i class="fa-solid fa-phone"></i> 077-2759525</li>
+                <li><i class="fa-solid fa-phone"></i> 070-1649500</li>
+            </ul>
+            
+            <a href="https://wa.me/94772759525" class="whatsapp-badge" target="_blank">
+                <i class="fa-brands fa-whatsapp"></i> WhatsApp
+            </a>
+
+            <div class="pro-social-icons">
+                <p>Follow Us</p>
+                <a href="#" target="_blank" class="ico-fb"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" target="_blank" class="ico-yt"><i class="fa-brands fa-youtube"></i></a>
+                <a href="#" target="_blank" class="ico-tk"><i class="fa-brands fa-tiktok"></i></a>
+                <a href="#" target="_blank" class="ico-em"><i class="fa-solid fa-envelope"></i></a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-credits">
+        <p>Copyright 2026 by THISUM Academy. All Rights Reserved.</p>
+    </div>
+</footer>
+
+<script src="index.js"></script>
+
 </body>
 </html>

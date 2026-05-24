@@ -1030,3 +1030,314 @@ html, body {
     position: relative !important;
     z-index: 10;
 }
+
+/* === PREMIUM DARK BLUE FOOTER === */
+.professional-footer {
+    background-color: #0c0f1d; /* 🎯 ප්‍රධාන Hero Section එකට සමාන Dark Navy Blue පාට */
+    color: #cbd5e1;
+    padding: 60px 40px 20px 40px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    border-top: 1px solid #1e293b; /* සියුම් Dark Border එකක් */
+}
+
+.footer-top-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+/* Brand Section */
+.footer-brand-section {
+    flex: 1.5;
+    min-width: 280px;
+}
+.footer-logo {
+    color: #ffffff;
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+.footer-logo span {
+    color: #3b82f6; /* 🎯 වෙබ් අඩවියේ තියෙන Electric Blue වර්ණය */
+}
+.footer-tagline {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 8px;
+}
+.footer-subtag {
+    font-size: 0.9rem;
+    color: #94a3b8;
+    line-height: 1.6;
+}
+
+/* Links Sections */
+.footer-links-section {
+    flex: 1;
+    min-width: 200px;
+}
+.professional-footer h3 {
+    color: #3b82f6; /* 🎯 මාතෘකා වලට Electric Blue වර්ණය */
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    font-weight: 600;
+    border-bottom: 1px solid #1e293b;
+    padding-bottom: 8px;
+}
+.footer-links-section ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.footer-links-section ul li {
+    margin-bottom: 12px;
+}
+.footer-links-section ul li a {
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+.footer-links-section ul li a:hover {
+    color: #3b82f6; /* Hover වෙද්දි නිල් පාට වෙනවා */
+    transform: translateX(5px);
+}
+.footer-links-section ul li a i {
+    font-size: 0.75rem;
+    color: #64748b;
+}
+
+/* Contact Section */
+.footer-contact-section {
+    flex: 1.2;
+    min-width: 250px;
+}
+.contact-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 15px 0;
+}
+.contact-list li {
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #cbd5e1;
+}
+.contact-list li i {
+    color: #3b82f6;
+}
+.contact-list li a {
+    color: #cbd5e1;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+.contact-list li a:hover {
+    color: #3b82f6;
+}
+
+/* WhatsApp Badge */
+.whatsapp-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #25D366;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+    transition: opacity 0.2s;
+}
+.whatsapp-badge:hover {
+    opacity: 0.8;
+}
+
+/* Social Media Icons (Premium Round-Square) */
+.pro-social-icons p {
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+    color: #64748b;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+.pro-social-icons a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background-color: #1e293b; /* කොටු වල පසුබිම */
+    color: #94a3b8;
+    text-decoration: none;
+    margin-right: 8px;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+}
+/* Hover කරද්දි අදාළ Social Media එකේ Original පාට වැටෙන Effect එක */
+.pro-social-icons a.ico-fb:hover { background-color: #1877f2; color: #fff; }
+.pro-social-icons a.ico-yt:hover { background-color: #ff0000; color: #fff; }
+.pro-social-icons a.ico-tk:hover { background-color: #010101; color: #fff; }
+.pro-social-icons a.ico-em:hover { background-color: #3b82f6; color: #fff; }
+.pro-social-icons a:hover {
+    transform: translateY(-3px);
+}
+
+/* Credits */
+.footer-credits {
+    max-width: 1200px;
+    margin: 40px auto 0 auto;
+    border-top: 1px solid #1e293b;
+    padding-top: 20px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
+@media (max-width: 768px) {
+    .footer-top-container {
+        flex-direction: column;
+        gap: 30px;
+    }
+}
+
+/* === PREMIUM TEACHERS SECTION CSS === */
+.teachers-section {
+    background-color: #0b0d17; /* 🎯 ප්‍රධාන පිටුවේ පසුබිම් වර්ණය */
+    padding: 80px 20px;
+    text-align: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.teachers-main-title {
+    color: #ffffff;
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+    letter-spacing: 0.5px;
+}
+
+.teachers-subtitle {
+    color: #64748b;
+    font-size: 1rem;
+    margin-bottom: 40px;
+}
+
+/* ගුරුවරුන්ගේ කාඩ් පේළියට තබා ගන්නා Container එක */
+.teachers-grid-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 30px;
+    flex-wrap: wrap; /* ෆෝන් වලදී පල්ලෙහාට හැඩගැසීමට */
+}
+
+/* 🎯 Register Box එකට සමාන Premium Card එක */
+.teacher-premium-card {
+    background-color: #111424; /* register container එකේම පාට */
+    border: 1px solid #232946;
+    border-radius: 16px;
+    padding: 30px;
+    width: 320px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* Hover කරද්දී කාඩ් එක උඩට එන Effect එක */
+.teacher-premium-card:hover {
+    transform: translateY(-8px);
+    border-color: #3b82f6; /* Hover වෙද්දී නිල් පාට Border එකක් එනවා */
+    box-shadow: 0 15px 30px rgba(59, 130, 246, 0.15);
+}
+
+/* ගුරුතුමාගේ පින්තූරය වටකුරු ස්ටයිල් එකට හැදීම */
+.teacher-image-wrapper {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-bottom: 20px;
+    border: 3px solid #1e293b;
+    transition: border-color 0.3s ease;
+}
+
+.teacher-premium-card:hover .teacher-image-wrapper {
+    border-color: #3b82f6; /* Hover වෙද්දී රවුම වටේ නිල් වෙනවා */
+}
+
+.teacher-avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* විස්තර ඇතුළත් කොටස */
+.teacher-info-content h3 {
+    color: #ffffff;
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+/* Subject Badges (ලස්සන කුඩා ටැග්ස්) */
+.teacher-subject-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    letter-spacing: 0.5px;
+}
+
+.sinhala-badge {
+    background-color: rgba(234, 179, 8, 0.1);
+    color: #eab308; /* රන්වන්/කහ පැහැය */
+    border: 1px solid rgba(234, 179, 8, 0.2);
+}
+
+.commerce-badge {
+    background-color: rgba(234, 179, 8, 0.1);
+    color: #2eea08; /* රන්වන්/කහ පැහැය */
+    border: 1px solid rgba(42, 234, 8, 0.2);
+}
+
+.ict-badge {
+    background-color: rgba(59, 130, 246, 0.1);
+    color: #3b82f6; /* නිල් පැහැය */
+    border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.teacher-description {
+    color: #94a3b8;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+/* Responsive (Mobile phones වලට සකස් කිරීම) */
+@media (max-width: 768px) {
+    .teachers-grid-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    .teacher-premium-card {
+        width: 100%;
+        max-width: 340px;
+    }
+}
