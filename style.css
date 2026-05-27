@@ -10,6 +10,9 @@
 }
 
 body {
+    font-family: 'Poppins', 'Noto Sans Sinhala', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     background: #f8fafc;
     color: #1e293b;
 }
@@ -87,6 +90,7 @@ nav a.nav-btn:hover {
 }
 
 .hero h1 {
+    font-family: "Noto Sans Sinhala", sans-serif;
     font-size: 52px;
     font-weight: 800;
     line-height: 1.2;
@@ -98,6 +102,7 @@ nav a.nav-btn:hover {
 }
 
 .hero p {
+    font-family: "Noto Sans Sinhala", sans-serif;
     font-size: 18px;
     color: #cbd5e1;
     margin-bottom: 30px;
