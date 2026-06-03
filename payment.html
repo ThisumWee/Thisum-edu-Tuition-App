@@ -104,44 +104,6 @@
     <a href="dashboard.html" class="back-btn">Go Back to Dashboard</a>
 </div>
 
-<script>
-    document.getElementById('paymentForm').addEventListener('submit', async (e) => {
-        e.preventDefault();
-
-        const month = document.getElementById('payMonth').value;
-        const fileInput = document.getElementById('slipFile');
-        
-        // Login වෙද්දී LocalStorage එකේ සේව් වුණු Student ID සහ නම ගන්නවා
-        const studentId = localStorage.getItem('studentId') || "GUEST_USER"; 
-        const studentName = localStorage.getItem('studentName') || "Anonymous";
-
-        const formData = new FormData();
-        formData.append('month', month);
-        formData.append('slip', fileInput.files[0]);
-        formData.append('studentId', studentId);
-        formData.append('studentName', studentName);
-
-        try {
-            const response = await fetch('http://localhost:3000/api/payments/upload', {
-                method: 'POST',
-                body: formData
-            });
-
-            const data = await response.json();
-            
-            if (response.status === 201) {
-                alert("Success: " + data.message);
-                window.location.href = 'dashboard.html'; // Slip එක දැම්මට පස්සේ ආයෙත් Dashboard එකට එක්කන් යනවා
-            } else {
-                alert("Error: " + data.error);
-            }
-        } catch (error) {
-            console.error("Error:", error);
-            alert("ਸර්වර් එකට සම්බන්ධ වෙන්න බැරි වුණා!");
-        }
-    });
-</script>
-
 <script src="payment.js"></script>
 
 </body>

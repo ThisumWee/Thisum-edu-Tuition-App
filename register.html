@@ -157,67 +157,7 @@
         </div>
     </div>
 
-    <script>
-        document.getElementById('registerForm').addEventListener('submit', async (e) => {
-            e.preventDefault(); // ෆෝම් එක Submit වෙද්දී පිටුව Refresh වීම වැළැක්වීම
-
-            // ෆීල්ඩ්ස් වල තියෙන දත්ත ටික ලබා ගැනීම
-            const fullName = document.getElementById('fullName').value.trim();
-            const email = document.getElementById('email').value.trim();
-            
-            // 🎯 අලුත් Grade ෆීල්ඩ් එකේ අගය ලබා ගැනීම
-            const grade = document.getElementById('studentGrade').value;
-            
-            const enrolledSubject = document.getElementById('enrolledSubject').value;
-            const password = document.getElementById('password').value;
-            const confirmPassword = document.getElementById('confirmPassword').value;
-
-            // 1. Password දෙක සමානද කියා පරික්ෂා කිරීම
-            if (password !== confirmPassword) {
-                alert("⚠️ ඇතුළත් කළ Password දෙක එකිනෙකට සමාන නොවේ! කරුණාකර නැවත පරීක්ෂා කරන්න.");
-                return;
-            }
-
-            // 2. Password එකේ දිග පරීක්ෂා කිරීම (අවම 6ක්)
-            if (password.length < 6) {
-                alert("⚠️ රහස් පදය සඳහා අවම වශයෙන් අකුරු/ඉලක්කම් 6ක්වත් තිබිය යුතුය.");
-                return;
-            }
-
-            try {
-                // Backend API එකට දත්ත යැවීම
-                const response = await fetch('http://localhost:3000/api/register', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        fullName,
-                        email,
-                        grade, // 🎯 Backend එකේ සේව් වෙන්න 'grade' එකත් යැව්වා
-                        enrolledSubject,
-                        password
-                    })
-                });
-
-                const data = await response.json();
-
-                if (response.ok) {
-                    alert("🎉 ලියාපදිංචි වීම සාර්ථකයි! කරුණාකර දැන් ලොගින් වන්න.");
-                    window.location.href = 'login.html'; // සාර්ථක නම් Login පිටුවට යවනවා
-                } else {
-                    // Backend එකෙන් එන වැරදි පෙන්වීම (උදා: Email already registered)
-                    alert("❌ " + (data.error || "ලියාපදිංචි වීමට නොහැකි විය."));
-                }
-
-            } catch (error) {
-                console.error("Registration Error:", error);
-                alert("🌐 සර්වර් එක සමඟ සම්බන්ධ වීමට නොහැකි විය. ඔබේ Backend Server එක Run කර ඇත්දැයි බලන්න.");
-            }
-        });
-    </script>
-
     <script src="register.js"></script>
-
+   
 </body>
 </html>

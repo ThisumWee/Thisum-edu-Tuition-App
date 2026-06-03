@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const jwt = require('jsonwebtoken');
 const Student = require('../models/Student'); 
-// සටහන: ඔයාගේ කේතයේ 'Lesson' කියලා Model එකක් තිබ්බේ නැති නිසා, LiveClass එකට අදාළව මම මේක හැදුවා.
+
 const LiveClass = require('../models/LiveClass'); 
 
 const JWT_SECRET = "THISUM_SUPER_SECRET_KEY_2026";

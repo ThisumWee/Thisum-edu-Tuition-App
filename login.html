@@ -24,7 +24,7 @@
             <h2>Account Login</h2>
             <p class="form-subtitle">Enter your credentials to access the student dashboard.</p>
 
-            <form onsubmit="handleLogin(event)">
+            <form id="loginForm" onsubmit="handleLogin(event)">
                 <div class="input-group">
                     <label for="email">Email Address</label>
                     <input type="email" id="email" placeholder="student@example.com" required>
@@ -52,33 +52,6 @@
         </div>
 
     </div>
-
-    <script>
-    async function handleLogin(event) {
-        event.preventDefault();
-        const email = document.getElementById('email').value;
-        const password = document.getElementById('password').value;
-
-        const response = await fetch('http://localhost:3000/api/login', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email, password })
-        });
-
-        const data = await response.json();
-
-        if (response.ok) {
-            localStorage.setItem('studentToken', data.token);
-            window.location.href = 'dashboard.html';
-        } else {
-            alert("Error: " + data.error);
-        }
-    }
-
-    function handleForgotPassword() {
-        alert("කරුණාකර ඔබේ මුරපදය (Password) අමතක නම් සර්වර් ඇඩ්මින් සම්බන්ධ කරගන්න.");
-    }
-    </script>
 
     <script src="login.js"></script>
     
