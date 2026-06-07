@@ -1,6 +1,8 @@
+// dashboard.js (Frontend)
+
 // 🌍 පිටුව මුලින්ම Load වෙද්දී ක්‍රියාත්මක වන ප්‍රධාන කොටස
 document.addEventListener("DOMContentLoaded", async () => {
-    const token = localStorage.getItem('studentToken');
+    const token = localStorage.getItem('token'); 
 
     if (!token) {
         alert("Access Denied! Please login first.");
@@ -9,60 +11,88 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     try {
+        // 🎯 1. Headers ඇතුළේ 'Bearer ' සහිතව ආරක්ෂිතව Token එක සර්වර් එකට යැවීම
         const response = await fetch('http://localhost:3000/api/dashboard/dashboard-content', {
             method: 'GET',
-            headers: { 'Authorization': `Bearer ${token}` }
+            headers: { 
+                'Authorization': `Bearer ${token}`,
+                'Content-Type': 'application/json'
+            }
         });
 
         const data = await response.json();
 
         if (response.ok) {
-            // 🅰️ Profile විස්තර Screen එකට දාන්න:
-            document.querySelector('.student-info h4').innerText = data.fullName;
-            document.querySelector('.student-info p').innerText = `ID: ${data._id.substring(0,8).toUpperCase()}`;
-            document.getElementById('studentGradeBadge').innerText = `Grade: ${data.grade}`;
-            document.getElementById('welcomeHeading').innerText = `Ayubowan, ${data.fullName.split(' ')[0]}! 👋`;
+            // 🅰️ Profile විස්තර Screen එකට දාන්න (Backend එකෙන් එන අලුත් Field Names වලට අනුව):
+            if(document.querySelector('.student-info h4')) {
+                document.querySelector('.student-info h4').innerText = data.studentName || "Student";
+            }
             
-            document.getElementById('updateGradeSelect').value = data.grade;
-            localStorage.setItem('studentEmail', data.email);
+            if(document.querySelector('.student-info p')) {
+                document.querySelector('.student-info p').innerText = `Subject: ${data.studentSubject || '---------'}`;
+            }
+            
+            if(document.getElementById('studentGradeBadge')) {
+                document.getElementById('studentGradeBadge').innerText = `Grade: ${data.studentGrade || '--'}`;
+            }
+            
+            if(document.getElementById('welcomeHeading')) {
+                const firstName = data.studentName ? data.studentName.split(' ')[0] : "Student";
+                document.getElementById('welcomeHeading').innerText = `Ayubowan, ${firstName}! 👋`;
+            }
+            
+            if(document.getElementById('updateGradeSelect') && data.studentGrade) {
+                document.getElementById('updateGradeSelect').value = data.studentGrade;
+            }
+            
+            // Zoom එකට අවශ්‍ය නිසා email එක save කරගන්නවා
+            localStorage.setItem('studentEmail', data.studentEmail || '');
 
             // 🎯 🅱️ ශිෂ්‍යයාගේ Grade එක අනුව ආරක්ෂිතව WhatsApp/Telegram Links ජෙනරේට් කිරීම
-            generateDynamicSocialLinks(data.grade);
+            if(data.studentGrade) {
+                generateDynamicSocialLinks(data.studentGrade);
+            }
 
             // 🔔 🅲 Backend එකෙන් Dynamic Notifications Fetch කරලා පෙන්වීම
             fetchStudentNotifications();
 
-            // 🆃 Materials පෙන්වීම
+            // 🆃 Live Classes / Materials පෙන්වීම (පරණ data.lessons වෙනුවට data.classes)
             const materialsContainer = document.getElementById('dynamicMaterialsContainer');
-            materialsContainer.innerHTML = ''; 
+            if (materialsContainer) {
+                materialsContainer.innerHTML = ''; 
 
-            if (!data.lessons || data.lessons.length === 0) {
-                materialsContainer.innerHTML = `<p style="color: #ef4444; font-size: 14px; background: #fee2e2; padding: 10px; border-radius: 6px;">⚠️ ඔබගේ ශ්‍රේණියට (${data.grade}) අදාළ ඉගෙනුම් ද්‍රව්‍ය කිසිවක් තවමත් ඇතුළත් කර නොමැත.</p>`;
-            } else {
-                data.lessons.forEach(lesson => {
-                    const materialCard = document.createElement('div');
-                    materialCard.className = 'material-card';
-                    
-                    const icon = lesson.contentType === 'video' ? '🎬' : '📄';
-                    const btnText = lesson.contentType === 'video' ? 'Watch' : 'Download';
-                    const btnClass = lesson.contentType === 'video' ? 'mat-download-btn video-btn' : 'mat-download-btn';
-                    const actionClick = `window.open('${lesson.fileUrl}', '_blank')`;
+                if (!data.classes || data.classes.length === 0) {
+                    materialsContainer.innerHTML = `<p style="color: #ef4444; font-size: 14px; background: #fee2e2; padding: 10px; border-radius: 6px;">⚠️ ඔබගේ ශ්‍රේණියට (${data.studentGrade || 'ඔබගේ ශ්‍රේණිය'}) සහ විෂයට අදාළ පන්ති හෝ ඉගෙනුම් ද්‍රව්‍ය කිසිවක් තවමත් ඇතුළත් කර නොමැත.</p>`;
+                } else {
+                    data.classes.forEach(liveClass => {
+                        const materialCard = document.createElement('div');
+                        materialCard.className = 'material-card';
+                        
+                        // Live class එකක්ද නැතහොත් Recording/Document එකක්ද යන්න අනුව Icon එක සහ Button එක වෙනස් කිරීම
+                        const icon = liveClass.classType === 'recording' ? '🎬' : '🚀';
+                        const btnText = liveClass.classType === 'recording' ? 'Watch' : 'Join Class';
+                        const btnClass = liveClass.classType === 'recording' ? 'mat-download-btn video-btn' : 'mat-download-btn';
+                        
+                        // URL එක තියෙන තැන අනුව (meetingUrl හෝ fileUrl) ලින්ක් එක තෝරාගැනීම
+                        const targetUrl = liveClass.meetingUrl || liveClass.fileUrl || '#';
+                        const actionClick = `window.open('${targetUrl}', '_blank')`;
 
-                    materialCard.innerHTML = `
-                        <div class="mat-icon">${icon}</div>
-                        <div class="mat-info">
-                            <h4>${lesson.title}</h4>
-                            <p>${lesson.subject} | ${lesson.description || 'No description'}</p>
-                        </div>
-                        <button class="${btnClass}" onclick="${actionClick}">${btnText}</button>
-                    `;
-                    materialsContainer.appendChild(materialCard);
-                });
+                        materialCard.innerHTML = `
+                            <div class="mat-icon">${icon}</div>
+                            <div class="mat-info">
+                                <h4>${liveClass.title}</h4>
+                                <p>${liveClass.subject} | ${liveClass.description || 'No description'}</p>
+                            </div>
+                            <button class="${btnClass}" onclick="${actionClick}">${btnText}</button>
+                        `;
+                        materialsContainer.appendChild(materialCard);
+                    });
+                }
             }
 
         } else {
             alert("Session expired. Please login again.");
-            localStorage.removeItem('studentToken');
+            localStorage.removeItem('token');
             window.location.href = 'login.html';
         }
     } catch (error) {
@@ -73,9 +103,11 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 // 🔔 Backend එකෙන් Notifications Fetch කරලා පෙන්වන ප්‍රධාන Dynamic Function එක
 async function fetchStudentNotifications() {
-    const token = localStorage.getItem('studentToken');
+    const token = localStorage.getItem('token'); 
     const notiBody = document.querySelector('.noti-body');
     const notiCountBadge = document.getElementById('notiCount');
+
+    if (!token || !notiBody) return;
 
     try {
         const response = await fetch('http://localhost:3000/api/notifications', {
@@ -86,16 +118,18 @@ async function fetchStudentNotifications() {
         const notifications = await response.json();
 
         if (response.ok) {
-            notiBody.innerHTML = ''; // පැරණි Loading පණිවිඩය ඉවත් කරන්න
+            notiBody.innerHTML = ''; 
 
-            if (notifications.length === 0) {
+            if (!notifications || notifications.length === 0) {
                 notiBody.innerHTML = `<p style="color: #64748b; text-align: center; font-size: 13px; padding: 20px;">නව දැනුම්දීම් කිසිවක් නැත.</p>`;
-                notiCountBadge.style.display = 'none';
+                if(notiCountBadge) notiCountBadge.style.display = 'none';
                 return;
             }
 
-            notiCountBadge.innerText = notifications.length;
-            notiCountBadge.style.display = 'flex';
+            if(notiCountBadge) {
+                notiCountBadge.innerText = notifications.length;
+                notiCountBadge.style.display = 'flex';
+            }
 
             notifications.forEach(noti => {
                 const notiTime = new Date(noti.createdAt).toLocaleDateString() + ' ' + new Date(noti.createdAt).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
@@ -119,22 +153,15 @@ async function fetchStudentNotifications() {
 // 🎯 Grade එක අනුව Group Links වෙනස් කරන Function එක
 function generateDynamicSocialLinks(studentGrade) {
     const container = document.getElementById('dynamicSocialLinksContainer');
-    let whatsappUrl = "";
+    let whatsappUrl = "#";
     let telegramUrl = "https://t.me/thisum_edu_official"; 
 
-    if (studentGrade === "Grade 6") {
-        whatsappUrl = "https://chat.whatsapp.com/Grade6GroupLinkHere";
-    } else if (studentGrade === "Grade 7") {
-        whatsappUrl = "https://chat.whatsapp.com/Grade7GroupLinkHere";
-    } else if (studentGrade === "Grade 8") {
-        whatsappUrl = "https://chat.whatsapp.com/Grade8GroupLinkHere";
-    } else if (studentGrade === "Grade 9") {
-        whatsappUrl = "https://chat.whatsapp.com/Grade9GroupLinkHere";
-    } else if (studentGrade === "Grade 10") {
-        whatsappUrl = "https://chat.whatsapp.com/Grade10GroupLinkHere";
-    } else if (studentGrade === "Grade 11") {
-        whatsappUrl = "https://chat.whatsapp.com/Grade11GroupLinkHere";
-    }
+    if (studentGrade === "Grade 6") whatsappUrl = "https://chat.whatsapp.com/Grade6GroupLinkHere";
+    else if (studentGrade === "Grade 7") whatsappUrl = "https://chat.whatsapp.com/Grade7GroupLinkHere";
+    else if (studentGrade === "Grade 8") whatsappUrl = "https://chat.whatsapp.com/Grade8GroupLinkHere";
+    else if (studentGrade === "Grade 9") whatsappUrl = "https://chat.whatsapp.com/Grade9GroupLinkHere";
+    else if (studentGrade === "Grade 10") whatsappUrl = "https://chat.whatsapp.com/Grade10GroupLinkHere";
+    else if (studentGrade === "Grade 11") whatsappUrl = "https://chat.whatsapp.com/Grade11GroupLinkHere";
 
     if(container) {
         container.innerHTML = `
@@ -166,7 +193,8 @@ function toggleNotificationPanel() {
 function markAllAsRead() {
     const unreadItems = document.querySelectorAll('.noti-item.unread');
     unreadItems.forEach(item => item.classList.remove('unread'));
-    document.getElementById('notiCount').style.display = 'none';
+    const notiCountBadge = document.getElementById('notiCount');
+    if(notiCountBadge) notiCountBadge.style.display = 'none';
 }
 
 // 🚪 Logout වෙන කොටස
@@ -174,7 +202,7 @@ const logoutLink = document.querySelector('.logout-link');
 if(logoutLink) {
     logoutLink.addEventListener('click', (e) => {
         e.preventDefault();
-        localStorage.removeItem('studentToken');
+        localStorage.removeItem('token'); 
         localStorage.removeItem('studentEmail');
         window.location.href = 'login.html';
     });
@@ -194,13 +222,14 @@ function switchTab(tabId) {
     const clickedLink = document.getElementById(`menu-${tabId}`);
     if(clickedLink) clickedLink.classList.add('active');
 
-    document.getElementById('notiPanel').style.display = 'none';
+    const notiPanel = document.getElementById('notiPanel');
+    if(notiPanel) notiPanel.style.display = 'none';
 }
 
 // ⚙️ Grade එක Update කිරීම
 async function updateStudentGrade() {
     const selectedGrade = document.getElementById('updateGradeSelect').value;
-    const token = localStorage.getItem('studentToken');
+    const token = localStorage.getItem('token'); 
     const saveBtn = document.getElementById('saveGradeBtn');
 
     if (!token) {
@@ -209,8 +238,10 @@ async function updateStudentGrade() {
         return;
     }
 
-    saveBtn.disabled = true;
-    saveBtn.innerText = "⏳ Saving Changes...";
+    if(saveBtn) {
+        saveBtn.disabled = true;
+        saveBtn.innerText = "⏳ Saving Changes...";
+    }
 
     try {
         const response = await fetch('http://localhost:3000/api/update-grade', {
@@ -229,20 +260,24 @@ async function updateStudentGrade() {
             window.location.reload(); 
         } else {
             alert("❌ වෙනස් කිරීමට නොහැකි විය: " + data.error);
-            saveBtn.disabled = false;
-            saveBtn.innerText = "Save Class Changes &orarr;";
+            if(saveBtn) {
+                saveBtn.disabled = false;
+                saveBtn.innerText = "Save Class Changes";
+            }
         }
     } catch (error) {
         console.error("Error updating grade:", error);
         alert("🌐 සර්වර් දෝෂයකි. නැවත උත්සාහ කරන්න.");
-        saveBtn.disabled = false;
-        saveBtn.innerText = "Save Class Changes &orarr;";
+        if(saveBtn) {
+            saveBtn.disabled = false;
+            saveBtn.innerText = "Save Class Changes";
+        }
     }
 }
 
-// 🚀 Zoom Class එකට සම්බන්ධ වන ප්‍රධාන කොටස
+// 🚀 Zoom Class එකට සම්බන්ධ වන專門 කොටස
 async function initializeZoomInsideTab() {
-    const loggedInName = document.querySelector('.student-info h4').innerText || "Student";
+    const loggedInName = document.querySelector('.student-info h4')?.innerText || "Student";
     const loggedInEmail = localStorage.getItem('studentEmail') || "Verified Student";
     
     const watermark = document.getElementById('dynamicWatermark');
@@ -255,8 +290,10 @@ async function initializeZoomInsideTab() {
     const MEETING_PASSWORD = "ඔයාගේ_ZOOM_MEETING_PASSWORD_එක"; 
 
     const startBtn = document.getElementById('startZoomBtn');
-    startBtn.disabled = true;
-    startBtn.innerText = "⏳ Connecting to Zoom...";
+    if(startBtn) {
+        startBtn.disabled = true;
+        startBtn.innerText = "⏳ Connecting to Zoom...";
+    }
 
     try {
         const response = await fetch('http://localhost:3000/api/zoom/generate-signature', {
@@ -292,7 +329,7 @@ async function initializeZoomInsideTab() {
                     passWord: MEETING_PASSWORD,
                     success: function (res) {
                         console.log("Successfully joined the live class! 🎉");
-                        startBtn.style.display = 'none'; 
+                        if(startBtn) startBtn.style.display = 'none'; 
                     },
                     error: function (res) {
                         console.error("Zoom Join Error:", res);
