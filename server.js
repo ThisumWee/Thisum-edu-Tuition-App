@@ -10,6 +10,10 @@ const PORT = 3000;
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+// 💡 🔒 [මෙන්න මේ පේළිය අපි අලුතින් එකතු කළා] - HTML, CSS, JS ෆයිල්ස් බ්‍රවුසර් එකට පෙන්වීමට
+app.use(express.static(path.join(__dirname, 'Public'))); 
+
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 // --- 2. MONGODB DATABASE CONNECTION ---
@@ -18,10 +22,10 @@ mongoose.connect('mongodb://127.0.0.1:27017/thisum_edu')
 .catch(err => console.error('MongoDB Connection Error:', err));
 
 // --- 3. IMPORT ROUTES ---
-const authRoutes = require('./routes/auth');
-const paymentRoutes = require('./routes/payment');
-const zoomRoutes = require('./routes/zoom');
-const dashboardRoutes = require('./routes/dashboard');
+const authRoutes = require('./server/routes/auth');
+const paymentRoutes = require('./server/routes/payment');
+const zoomRoutes = require('./server/routes/zoom');
+const dashboardRoutes = require('./server/routes/dashboard');
 
 // --- 4. USE ROUTES (API Endpoints) ---
 app.use('/api/auth', authRoutes);         // e.g: http://localhost:3000/api/auth/register

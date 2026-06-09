@@ -1346,3 +1346,128 @@ html, body {
         max-width: 340px;
     }
 }
+
+/* ==========================================
+   🌌 PREMIUM DARK ADMIN LOGIN STYLES 
+   ========================================== */
+
+body {
+    background-color: #020a18;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+}
+
+/* ප්‍රධාන Login කාඩ් එක (Deep Blue/Dark Container) */
+.login-container {
+    background: #02122b !important;
+    border: 1px solid #21262d;
+    border-radius: 12px !important;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4) !important;
+    padding: 45px 40px !important;
+    max-width: 440px !important;
+    width: 100% !important;
+    box-sizing: border-box;
+    transition: transform 0.3s ease;
+}
+
+/* ප්‍රධාන මාතෘකාව (Sign Up එක වගේම White Title) */
+.login-container h2 {
+    color: #ffffff !important;
+    font-size: 32px !important;
+    font-weight: 700 !important;
+    margin-top: 0 !important;
+    margin-bottom: 8px !important;
+    text-align: center;
+    letter-spacing: 0.5px;
+}
+
+/* උප මාතෘකාව (Subtitle) */
+.login-container .subtitle {
+    color: #58a6ff !important; /* Register පේජ් එකේ තියෙන Blue පාට */
+    font-size: 15px;
+    text-align: center;
+    margin-bottom: 30px;
+    font-weight: 500;
+}
+
+/* Input ලේබල් (Labels) */
+.login-container label {
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    color: #c9d1d9 !important; /* Soft White/Gray */
+    display: block;
+    margin-bottom: 8px !important;
+}
+
+/* Form Groups */
+.login-container .form-group {
+    margin-bottom: 20px !important;
+}
+
+/* Input Fields (Email & Password - Dark Style) */
+.login-container input[type="email"],
+.login-container input[type="password"] {
+    width: 100% !important;
+    padding: 12px 16px !important;
+    border: 1px solid #30363d !important;
+    border-radius: 6px !important;
+    font-size: 15px !important;
+    color: #c9d1d9 !important;
+    background-color: #0d1117 !important;
+    box-sizing: border-box;
+    transition: all 0.2s ease-in-out !important;
+}
+
+/* Input එකක් ක්ලික් කළ විට (Active State) */
+.login-container input[type="email"]:focus,
+.login-container input[type="password"]:focus {
+    border-color: #58a6ff !important; /* Register එකේ වගේම Blue Glow */
+    outline: none !important;
+    box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.15) !important;
+}
+
+/* Placeholder පාට වෙනස් කිරීම */
+.login-container input::placeholder {
+    color: #484f58 !important;
+}
+
+/* 🚀 Login බටන් එක (Register එකේ වගේම Premium Green Button) */
+.login-container button[type="submit"] {
+    width: 100% !important;
+    padding: 14px !important;
+    background-color: #2ea44f !important; /* Real-world Premium Green */
+    color: #ffffff !important;
+    border: 1px solid rgba(27, 31, 36, 0.15) !important;
+    border-radius: 6px !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    margin-top: 15px !important;
+    transition: background-color 0.2s cubic-bezier(0.3, 0, 0.5, 1) !important;
+}
+
+.login-container button[type="submit"]:hover {
+    background-color: #2c974b !important; 
+}
+
+.login-container button[type="submit"]:active {
+    background-color: #2a8f46 !important;
+}
+
+/* Error Alert Box */
+#loginAlert {
+    border-radius: 6px !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    padding: 12px !important;
+    margin-bottom: 20px !important;
+    background-color: #f85149 !important; /* Dark Mode Red */
+    color: #ffffff !important;
+    border: 1px solid rgba(248, 81, 73, 0.4) !important;
+    text-align: center;
+}
+

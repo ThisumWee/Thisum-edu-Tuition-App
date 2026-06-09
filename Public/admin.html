@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - THISUM Education</title>
+    <link rel="stylesheet" href="css/style.css"> <style>
+        body {
+            background-color: #0b0d17;
+            color: #fff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .admin-container {
+            background: #111424;
+            border: 1px solid #232946;
+            padding: 40px;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 550px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .admin-container h2 {
+            margin-top: 0;
+            color: #4f46e5;
+            font-size: 24px;
+            border-bottom: 1px solid #232946;
+            padding-bottom: 10px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #b8c1ec;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #232946;
+            background: #1d2138;
+            color: #fff;
+            font-size: 14px;
+            box-sizing: border-box;
+            transition: 0.3s;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #4f46e5;
+            background: #232946;
+        }
+        .submit-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 14px;
+            width: 100%;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(40, 167, 69, 0.2);
+        }
+        .submit-btn:hover {
+            background: #218838;
+        }
+        .alert {
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            display: none;
+            font-size: 14px;
+            text-align: center;
+        }
+        .alert.success { background: #155724; color: #d4edda; border: 1px solid #c3e6cb; }
+        .alert.error { background: #721c24; color: #f8d7da; border: 1px solid #f5c6cb; }
+    </style>
+</head>
+<body>
+
+    <div class="admin-container">
+        <h2>➕ Add New Class / Material</h2>
+        
+        <div id="messageAlert" class="alert"></div>
+
+        <form id="addClassForm">
+            <div class="form-group">
+                <label for="classTitle">Class Title (මාතෘකාව)</label>
+                <input type="text" id="classTitle" placeholder="e.g., Grade 10 ICT - Operating Systems" required>
+            </div>
+
+            <div class="form-group">
+                <label for="classDescription">Description (හැඳින්වීම)</label>
+                <textarea id="classDescription" rows="3" placeholder="පන්තිය පිළිබඳ විස්තරයක්..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="subject">Subject (විෂය)</label>
+                <select id="subject" required>
+                    <option value="O/L ICT">O/L ICT</option>
+                    <option value="O/L Sinhala">O/L Sinhala</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="studentGrade">Target Grade (ශ්‍රේණිය)</label>
+                <select id="studentGrade" required>
+                    <option value="Grade 6">Grade 6</option>
+                    <option value="Grade 7">Grade 7</option>
+                    <option value="Grade 8">Grade 8</option>
+                    <option value="Grade 9">Grade 9</option>
+                    <option value="Grade 10">Grade 10</option>
+                    <option value="Grade 11">Grade 11</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="classType">Class Type (පන්ති වර්ගය)</label>
+                <select id="classType" required>
+                    <option value="live">🔴 Live Class (සජීවී පන්තියක්)</option>
+                    <option value="recording">🎬 Recording / Video Lesson</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="classTime">Class Time (පැවැත්වෙන දිනය සහ වේලාව)</label>
+                <input type="text" id="classTime" placeholder="e.g., Tuesday 04:00 PM - 06:00 PM">
+            </div>
+
+            <div class="form-group">
+                <label for="meetingUrl">Zoom Link / Video URL (ලින්ක් එක)</label>
+                <input type="url" id="meetingUrl" placeholder="https://zoom.us/j/... හෝ Video Link එක" required>
+            </div>
+
+            <button type="submit" class="submit-btn">Publish Class Now 🚀</button>
+        </form>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>

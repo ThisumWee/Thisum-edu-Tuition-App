@@ -7,7 +7,7 @@
     
     <link type="text/css" rel="stylesheet" href="https://source.zoom.us/3.1.0/css/bootstrap.css" />
     <link type="text/css" rel="stylesheet" href="https://source.zoom.us/3.1.0/css/react-select.css" />
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/style.css">
 
     <script src="https://source.zoom.us/3.1.0/lib/vendor/react.min.js"></script>
     <script src="https://source.zoom.us/3.1.0/lib/vendor/react-dom.min.js"></script>
@@ -55,7 +55,7 @@
             width: 18px;
             height: 18px;
             border-radius: 50%;
-            display: none; /* මුලින්ම හංගලා තියෙන්නේ, ගණන ආවාම පෙන්වනවා */
+            display: none; /* මුලින්ම හංගලා තියෙන්නේ */
             align-items: center;
             justify-content: center;
             border: 2px solid #0b0d17;
@@ -124,8 +124,7 @@
                 <div class="avatar">👨‍🎓</div>
                 <div class="student-info">
                     <h4>Loading...</h4>
-                    <p>ID: ------</p>
-                    <span id="studentGradeBadge" style="background: #232946; color: #b8c1ec; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; display: inline-block; margin-top: 5px;">Grade: --</span>
+                    <p>Subject: ---------</p> <span id="studentGradeBadge" style="background: #232946; color: #b8c1ec; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; display: inline-block; margin-top: 5px;">Grade: --</span>
                 </div>
             </div>
             <ul class="sidebar-menu">
@@ -150,24 +149,22 @@
                 </div>
                 
                 <div class="header-actions">
-                    <button class="notification-btn" onclick="toggleNotificationPanel()">
+                    <button class="notification-btn" onclick="toggleNotificationPanel(event)">
                         🔔
                         <div class="notification-badge" id="notiCount">0</div>
                     </button>
                     
                     <div class="notification-panel" id="notiPanel">
                         <div class="noti-header">
-                            <span>Notifications (ද้านුම්දීම්)</span>
-                            <small style="color: #4f46e5; cursor: pointer;" onclick="markAllAsRead()">Mark all read</small>
+                            <span>Notifications (දැනුම්දීම්)</span>
+                            <small style="color: #4f46e5; cursor: pointer;">Mark all read</small>
                         </div>
                         <div class="noti-body">
                             <p style="color: #64748b; text-align: center; font-size: 13px; padding: 20px;">Loading notifications...</p>
                         </div>
                     </div>
 
-                    <div class="date-badge">
-                        📅 May 20, 2026
-                    </div>
+                    <div class="date-badge" id="todayDateBadge">📅 Loading Date...</div>
                 </div>
             </header>
 
@@ -189,40 +186,26 @@
 
                 <div class="dashboard-grid">
                     <div class="grid-col-left">
-                        <div class="live-alert-card">
-                            <div class="live-badge">🔴 LIVE NOW</div>
-                            <h2>O/L ICT - Paper Class 2026</h2>
-                            <p>Discussion on Computer Hardware is currently ongoing.</p>
-                            <a href="#" onclick="switchTab('live')" class="join-live-btn">Join Zoom Class Now</a>
+                        <div class="live-now-section" style="margin-bottom: 20px;">
+                            <div class="live-alert-card">
+                                <div class="live-badge">🔴 LIVE NOW</div>
+                                <h2>O/L ICT - Paper Class 2026</h2>
+                                <p>Discussion on Computer Hardware is currently ongoing.</p>
+                                <a href="#" onclick="switchTab('live')" class="join-live-btn">Join Zoom Class Now</a>
+                            </div>
                         </div>
                         
                         <div class="content-box">
                             <h3 class="box-title">Class Schedule</h3>
-                            <div class="schedule-list">
-                                <div class="schedule-item">
-                                    <div class="schedule-date"><span>Fri</span>22</div>
-                                    <div class="schedule-details">
-                                        <h4>O/L Sinhala - Literature Theory</h4>
-                                        <p>03:00 PM - 06:30 PM | By Keerthi Sir</p>
-                                    </div>
-                                </div>
-                                <div class="schedule-item">
-                                    <div class="schedule-date"><span>Sun</span>24</div>
-                                    <div class="schedule-details">
-                                        <h4>O/L ICT - Computer Hardware</h4>
-                                        <p>08:00 AM - 10:30 PM | By Thisum Sir</p>
-                                    </div>
-                                </div>
-                            </div>
+                                <div class="schedule-list" id="dynamicScheduleContainer"></div>
                         </div>
                     </div>
 
                     <div class="grid-col-right">
                         <div class="content-box">
                             <h3 class="box-title">Recent Learning Materials</h3>
-                            
-                            <div id="dynamicMaterialsContainer">
-                                <p style="color: #666; font-size: 14px;">Loading your learning materials...</p>
+                            <div id="dynamicMaterialsContainer" class="class-schedule-container">
+                                <p style="color: #64748b; font-size: 14px;">Loading your learning materials...</p>
                             </div>
                         </div>
                     </div>
@@ -235,7 +218,7 @@
                 <div style="text-align: center; margin-bottom: 25px;">
                     <h2 style="color: #fff; margin-bottom: 8px; font-size: 24px;">O/L ICT - Live Paper Class</h2>
                     <p style="color: #8da2fb; margin-bottom: 20px;">පහත බටන් එක ක්ලික් කර කෙලින්ම සජීවී පන්තියට සම්බන්ධ වන්න.</p>
-                    <button id="startZoomBtn" onclick="initializeZoomInsideTab()" style="background-color: #28a745; color: white; padding: 14px 35px; font-size: 16px; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; transition: 0.3s; box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3); margin-bottom: 20px;">
+                    <button id="startZoomBtn" style="background-color: #28a745; color: white; padding: 14px 35px; font-size: 16px; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; transition: 0.3s; box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3); margin-bottom: 20px;">
                         🚀 Connect to Zoom Class
                     </button>
 
@@ -278,7 +261,7 @@
                         <option value="Grade 11">Grade 11</option>
                     </select>
 
-                    <button onclick="updateStudentGrade()" id="saveGradeBtn" style="background-color: #2563eb; color: white; border: none; padding: 12px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; width: 100%; font-size: 14px; transition: 0.2s;">
+                    <button id="saveGradeBtn" style="background-color: #2563eb; color: white; border: none; padding: 12px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; width: 100%; font-size: 14px; transition: 0.2s;">
                         Save Class Changes &orarr;
                     </button>
                 </div>
@@ -287,7 +270,41 @@
         </main>
     </div>
 
-    <script src="dashboard.js"></script>
+    <script>
+        function switchTab(tabId) {
+            // හැම tab-content එකක්ම හංගන්න
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.style.display = 'none';
+            });
+            // තෝරගත්ත tab එක විතරක් පෙන්වන්න
+            document.getElementById(tabId).style.display = 'block';
+
+            // Sidebar එකේ active class එක මාරු කරන්න
+            document.querySelectorAll('.sidebar-menu a').forEach(menu => {
+                menu.classList.remove('active');
+            });
+            const activeMenu = document.getElementById(`menu-${tabId}`);
+            if(activeMenu) activeMenu.classList.add('active');
+        }
+
+        function toggleNotificationPanel(event) {
+            event.stopPropagation();
+            const panel = document.getElementById('notiPanel');
+            if(panel.style.display === 'block') {
+                panel.style.display = 'none';
+            } else {
+                panel.style.display = 'block';
+            }
+        }
+
+        // පිටත ක්ලික් කලොත් Notification Panel එක වහන්න
+        document.addEventListener('click', () => {
+            const panel = document.getElementById('notiPanel');
+            if(panel) panel.style.display = 'none';
+        });
+    </script>
+
+    <script src="js/dashboard.js"></script>
 
 </body>
 </html>

@@ -109,3 +109,29 @@ router.get('/profile', async (req, res) => {
 });
 
 module.exports = router;
+
+// 💡 ටෙස්ට් කරන්න ලේසි වෙන්න මම කෙලින්ම Hardcoded Email/Password දැම්මා. 
+// (පස්සේ කාලෙක මේක .env එකට දාන්න පුළුවන්)
+const ADMIN_EMAIL = "admin@thisumedu.com";
+const ADMIN_PASSWORD = "thisum1192"; 
+
+router.post('/admin-login', async (req, res) => {
+    try {
+        const { email, password } = req.body;
+
+        if (email !== ADMIN_EMAIL || password !== ADMIN_PASSWORD) {
+            return res.status(401).json({ error: "Invalid Admin Credentials!" });
+        }
+
+        // ඇඩ්මින් කෙනෙක් බව හඟවමින් Token එකක් සෑදීම (role: 'admin')
+        const token = jwt.sign(
+            { id: "ADMIN_PROD_ID", role: "admin" }, 
+            JWT_SECRET, 
+            { expiresIn: '1d' }
+        );
+
+        return res.status(200).json({ success: true, token });
+    } catch (error) {
+        res.status(500).json({ error: "Server error during admin login" });
+    }
+});
