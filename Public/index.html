@@ -4,8 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>THISUM Education</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css">
+    
+    <link rel="icon" href="data:,">
+
+    <link rel="stylesheet" href="https://unpkg.com/@fortawesome/fontawesome-free@6.5.1/css/all.min.css" crossorigin="anonymous">
+    
+    <link rel="stylesheet" href="/css/style.css?v=4">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,7 +26,7 @@
             <li><a href="#subjects">Sinhala</a></li>
             <li><a href="#features">Features</a></li>
             <li><a href="login.html" class="nav-btn">Login</a></li>
-            <li><a href="register.html" class="nav-btn register-nav-btn" onclick="openModal()" style="background-color: #28a745; margin-left: 5px;">Register</a></li>
+            <li><a href="register.html" class="nav-btn register-nav-btn" style="background-color: #28a745; margin-left: 5px;">Register</a></li>
         </ul>
     </nav>
 
@@ -47,19 +51,19 @@
                 <div class="card-icon">✍️</div>
                 <h3>සිංහල භාෂාව හා සාහිත්‍යය</h3>
                 <p>Advanced grammar, classical literature appreciation, and targeted exam question preparation.</p>
-                <a href="register.html" class="card-link" onclick="openModal()">Explore Syllabus &rarr;</a>
+                <a href="register.html" class="card-link">Explore Syllabus &rarr;</a>
             </div>
             <div class="card">
                 <div class="card-icon">💻</div>
                 <h3>තොරතුරු හා සන්නිවේදන තාක්ෂණය</h3>
                 <p>Programming, data structures, theory, and intensive practical lessons tailored for top grades.</p>
-                <a href="register.html" class="card-link" onclick="openModal()">Explore Syllabus &rarr;</a>
+                <a href="register.html" class="card-link">Explore Syllabus &rarr;</a>
             </div>
             <div class="card">
-                <div class="card-icon">✍️</div>
+                <div class="card-icon">📊</div>
                 <h3>ව්‍යාපාර හා ගිණුම්කරණ අධ්‍යනය</h3>
-                <p>Advanced grammar, classical literature appreciation, and targeted exam question preparation.</p>
-                <a href="register.html" class="card-link" onclick="openModal()">Explore Syllabus &rarr;</a>
+                <p>Comprehensive accounting concepts, business principles, and past paper analysis.</p>
+                <a href="register.html" class="card-link">Explore Syllabus &rarr;</a>
             </div>
         </div>
     </section>
@@ -87,92 +91,92 @@
     </section>
 
     <section class="teachers-section">
-    <h2 class="teachers-main-title">Our Expert Teachers</h2>
-    <p class="teachers-subtitle">Learn from the best educators in the island</p>
-    
-    <div class="teachers-grid-container">
+        <h2 class="teachers-main-title">Our Expert Teachers</h2>
+        <p class="teachers-subtitle">Learn from the best educators in the island</p>
         
-        <div class="teacher-premium-card">
-            <div class="teacher-image-wrapper">
-                <img src="assets/keerthi.jpeg" alt="Mr. Keerthi Weerarathna" class="teacher-avatar">
+        <div class="teachers-grid-container">
+            
+            <div class="teacher-premium-card">
+                <div class="teacher-image-wrapper">
+                    <img src="assets/keerthi.jpeg" alt="Mr. Keerthi Weerarathna" class="teacher-avatar">
+                </div>
+                <div class="teacher-info-content">
+                    <h3>Mr. Keerthi Weerarathna</h3>
+                    <span class="teacher-subject-badge sinhala-badge">Sinhala</span>
+                    <span class="teacher-subject-badge commerce-badge">Commerce</span>
+                    <p class="teacher-description">Years of experience in producing island-best results with effective learning methods.</p>
+                </div>
             </div>
-            <div class="teacher-info-content">
-                <h3>Mr. Keerthi Weerarathna</h3>
-                <span class="teacher-subject-badge sinhala-badge">Sinhala</span>
-                <span class="teacher-subject-badge commerce-badge">Commerce</span>
-                <p class="teacher-description">Years of experience in producing island-best results with effective learning methods.</p>
-            </div>
-        </div>
 
-        <div class="teacher-premium-card">
-            <div class="teacher-image-wrapper">
-                <img src="assets/thisum.png" alt="Mr. Thisum Weerarathna" class="teacher-avatar">
+            <div class="teacher-premium-card">
+                <div class="teacher-image-wrapper">
+                    <img src="assets/thisum.png" alt="Mr. Thisum Weerarathna" class="teacher-avatar">
+                </div>
+                <div class="teacher-info-content">
+                    <h3>Mr. Thisum Weerarathna</h3>
+                    <span class="teacher-subject-badge ict-badge">ICT</span>
+                    <p class="teacher-description">Specialized in advanced theory and practical frameworks to master modern tech concepts.</p>
+                </div>
             </div>
-            <div class="teacher-info-content">
-                <h3>Mr. Thisum Weerarathna</h3>
-                <span class="teacher-subject-badge ict-badge">ICT</span>
-                <p class="teacher-description">Specialized in advanced theory and practical frameworks to master modern tech concepts.</p>
-            </div>
-        </div>
 
-    </div>
+        </div>
     </section>
 
     <footer class="professional-footer">
         <div class="footer-top-container">
         
-        <div class="footer-brand-section">
-            <h2 class="footer-logo">THISUM <span>Education</span></h2>
-            <p class="footer-tagline">🔥 විශිෂ්ටත්වය අපගේ එකම අරමුණයි!</p>
-            <p class="footer-subtag">🎓 ශ්‍රී ලංකාවේ #1 ආදර්ශමත් අධ්‍යාපන ආයතනය</p>
-        </div>
-
-        <div class="footer-links-section">
-            <h3><i class="fa-solid fa-link"></i> Quick Links</h3>
-            <ul>
-                <li><a href="index.html"><i class="fa-solid fa-angle-right"></i> Home</a></li>
-                <li><a href="#about-us"><i class="fa-solid fa-angle-right"></i> About Us</a></li>
-                <li><a href="login.html"><i class="fa-solid fa-angle-right"></i> Student Review</a></li>
-                <li><a href="contact.html"><i class="fa-solid fa-angle-right"></i> Contact Us</a></li>
-            </ul>
-        </div>
-
-        <div class="footer-links-section">
-            <h3><i class="fa-brands fa-telegram"></i> Telegram Channels</h3>
-            <ul>
-                <li><a href="#" target="_blank"><i class="fa-solid fa-angle-right"></i> 2025 O/L Channel</a></li>
-                <li><a href="#" target="_blank"><i class="fa-solid fa-angle-right"></i> 2026 O/L Channel</a></li>
-                <li><a href="#" target="_blank"><i class="fa-solid fa-angle-right"></i> 2027 O/L Channel</a></li>
-            </ul>
-        </div>
-
-        <div class="footer-contact-section">
-            <h3><i class="fa-solid fa-envelope-open-text"></i> Contact Us</h3>
-            <ul class="contact-list">
-                <li><i class="fa-solid fa-envelope"></i> <a href="mailto:info@thisumedu.com">info@thisumedu.com</a></li>
-                <li><i class="fa-solid fa-phone"></i> 077-2759525</li>
-                <li><i class="fa-solid fa-phone"></i> 070-1649500</li>
-            </ul>
-            
-            <a href="https://wa.me/94772759525" class="whatsapp-badge" target="_blank">
-                <i class="fa-brands fa-whatsapp"></i> WhatsApp
-            </a>
-
-            <div class="pro-social-icons">
-                <p>Follow Us</p>
-                <a href="#" target="_blank" class="ico-fb"><i class="fa-brands fa-facebook-f"></i></a>
-                <a href="#" target="_blank" class="ico-yt"><i class="fa-brands fa-youtube"></i></a>
-                <a href="#" target="_blank" class="ico-tk"><i class="fa-brands fa-tiktok"></i></a>
-                <a href="#" target="_blank" class="ico-em"><i class="fa-solid fa-envelope"></i></a>
+            <div class="footer-brand-section">
+                <h2 class="footer-logo">THISUM <span>Education</span></h2>
+                <p class="footer-tagline">🔥 විශිෂ්ටත්වය අපගේ එකම අරමුණයි!</p>
+                <p class="footer-subtag">🎓 ශ්‍රී ලංකාවේ #1 ආදර්ශමත් අධ්‍යාපන ආයතනය</p>
             </div>
+
+            <div class="footer-links-section">
+                <h3><i class="fa-solid fa-link"></i> Quick Links</h3>
+                <ul>
+                    <li><a href="index.html"><i class="fa-solid fa-angle-right"></i> Home</a></li>
+                    <li><a href="#about-us"><i class="fa-solid fa-angle-right"></i> About Us</a></li>
+                    <li><a href="login.html"><i class="fa-solid fa-angle-right"></i> Student Review</a></li>
+                    <li><a href="contact.html"><i class="fa-solid fa-angle-right"></i> Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links-section">
+                <h3><i class="fa-brands fa-telegram"></i> Telegram Channels</h3>
+                <ul>
+                    <li><a href="#" target="_blank"><i class="fa-solid fa-angle-right"></i> 2025 O/L Channel</a></li>
+                    <li><a href="#" target="_blank"><i class="fa-solid fa-angle-right"></i> 2026 O/L Channel</a></li>
+                    <li><a href="#" target="_blank"><i class="fa-solid fa-angle-right"></i> 2027 O/L Channel</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-contact-section">
+                <h3><i class="fa-solid fa-envelope-open-text"></i> Contact Us</h3>
+                <ul class="contact-list">
+                    <li><i class="fa-solid fa-envelope"></i> <a href="mailto:info@thisumedu.com">info@thisumedu.com</a></li>
+                    <li><i class="fa-solid fa-phone"></i> 077-2759525</li>
+                    <li><i class="fa-solid fa-phone"></i> 070-1649500</li>
+                </ul>
+                
+                <a href="https://wa.me/94772759525" class="whatsapp-badge" target="_blank">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+
+                <div class="pro-social-icons">
+                    <p>Follow Us</p>
+                    <a href="#" target="_blank" class="ico-fb"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" target="_blank" class="ico-yt"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="#" target="_blank" class="ico-tk"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="#" target="_blank" class="ico-em"><i class="fa-solid fa-envelope"></i></a>
+                </div>
+            </div>
+
         </div>
 
-    </div>
-
-    <div class="footer-credits">
-        <p>Copyright 2026 by THISUM Education. All Rights Reserved.</p>
-    </div>
-</footer>
+        <div class="footer-credits">
+            <p>Copyright 2026 by THISUM Education. All Rights Reserved.</p>
+        </div>
+    </footer>
 
 </body>
 </html>
