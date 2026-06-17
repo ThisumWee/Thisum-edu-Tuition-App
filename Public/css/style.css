@@ -4,7 +4,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@300;400;600;700&family=Poppins:wght@400;500;600;700&display=swap');
 
 :root {
-    --bg-main: #0a0d1a;          /* Screenshot එකේ පෙනෙන පරිදි ඉතා තද නිල් පසුබිම */
+    --bg-main: #0a0d1a;          /* ඉතා තද නිල් පසුබිම */
     --bg-card: #0f1326;          /* කාඩ්පත් සඳහා තද පැහැති රාමුව (Deep Indigo-Navy) */
     --border-color: #1a1f38;     /* සියුම් නිල්/දම් මිශ්‍ර බෝඩර් පැහැය */
     --accent-blue: #58a6ff;      /* ප්‍රධාන නිල් පැහැති අකුරු සහ Highlights */
