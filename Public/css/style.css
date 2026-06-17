@@ -1,189 +1,562 @@
 /* ==========================================================================
-   1. GLOBAL & COMMON STYLES (කලින් තිබූ පොදු ස්ටයිල් සහ ෆොන්ට්ස්)
+   1. GLOBAL & COMMON STYLES (Premium Deep Blue/Purple Theme)
    ========================================================================== */
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@300;400;600;700&family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg-main: #0a0d1a;          /* Screenshot එකේ පෙනෙන පරිදි ඉතා තද නිල් පසුබිම */
+    --bg-card: #0f1326;          /* කාඩ්පත් සඳහා තද පැහැති රාමුව (Deep Indigo-Navy) */
+    --border-color: #1a1f38;     /* සියුම් නිල්/දම් මිශ්‍ර බෝඩර් පැහැය */
+    --accent-blue: #58a6ff;      /* ප්‍රධාන නිල් පැහැති අකුරු සහ Highlights */
+    --accent-glow: rgba(88, 101, 242, 0.15); /* කාඩ් පත් වටා ඇති සියුම් Glow ආලෝකය */
+    --text-primary: #ffffff;     
+    --text-secondary: #8b949e;   
+}
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    scroll-behavior: smooth;
 }
 
 body {
-    background-color: #0d1117; /* GitHub Dark Main Background */
+    background-color: var(--bg-main);
     color: #c9d1d9;
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Poppins', 'Noto Sans Sinhala', sans-serif;
     line-height: 1.6;
+    overflow-x: hidden;
 }
 
 a {
     text-decoration: none;
-    transition: color 0.3s ease;
+    transition: all 0.3s ease;
 }
-
 
 /* ==========================================================================
-   2. ADMIN LOGIN PAGE STYLES (admin-login.html)
+   2. NAVIGATION BAR
    ========================================================================== */
-body.admin-login-page {
+nav {
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
-    min-height: 100vh;
-    padding: 20px;
+    padding: 20px 8%;
+    background-color: var(--bg-card);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 
-.login-container {
-    background: #161b22;
-    border: 1px solid #30363d;
-    padding: 40px;
-    border-radius: 12px;
+nav .logo, .login-branding .brand-logo, .footer-logo {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: 0.5px;
+}
+
+nav .logo span, .login-branding .brand-logo span, .footer-logo span {
+    color: var(--accent-blue);
+    margin-left: 5px;
+}
+
+nav ul {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: 15px;
+}
+
+nav ul li a {
+    color: var(--text-secondary);
+    font-weight: 500;
+    font-size: 15px;
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+
+nav ul li a:hover, nav ul li a.active {
+    color: var(--text-primary);
+    background-color: rgba(139, 148, 158, 0.1);
+}
+
+/* Nav Buttons */
+nav ul li a.nav-btn {
+    background-color: #161b33;
+    color: #c9d1d9;
+    border: 1px solid var(--border-color);
+    padding: 8px 16px;
+}
+
+nav ul li a.nav-btn:hover {
+    background-color: #1e2547;
+    border-color: var(--accent-blue);
+}
+
+nav ul li a.register-nav-btn {
+    background-color: #238636 !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(240,246,252,0.1) !important;
+}
+
+nav ul li a.register-nav-btn:hover {
+    background-color: #2ea043 !important;
+}
+
+/* ==========================================================================
+   3. HERO SECTION
+   ========================================================================== */
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 60px 8%;
+    gap: 50px;
+    min-height: 75vh;
+}
+
+.hero-text {
+    flex: 1;
+}
+
+.hero-text h1 {
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.3;
+    margin-bottom: 20px;
+}
+
+.hero-text h1 .highlight {
+    color: var(--accent-blue);
+    font-size: 32px;
+    display: block;
+    margin-top: 10px;
+}
+
+.hero-text p {
+    color: var(--text-secondary);
+    font-size: 16px;
+    margin-bottom: 35px;
+    max-width: 500px;
+}
+
+.cta-btn {
+    background-color: #238636;
+    color: #ffffff;
+    padding: 14px 30px;
+    border: 1px solid rgba(240,246,252,0.1);
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    box-shadow: 0 4px 15px rgba(35, 134, 54, 0.3);
+    transition: all 0.2s ease;
+}
+
+.cta-btn:hover {
+    background-color: #2ea043;
+    transform: translateY(-2px);
+}
+
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.hero-image img {
     width: 100%;
-    max-width: 450px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    max-width: 500px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+}
+
+/* ==========================================================================
+   4. SUBJECTS & FEATURES SECTIONS (කාඩ්පත් නිල් පැහැ ගැන්වීම)
+   ========================================================================== */
+.subjects, .features {
+    padding: 80px 8%;
+    text-align: center;
+    border-top: 1px solid var(--border-color);
+}
+
+.subjects h2, .features h2 {
+    font-size: 32px;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+}
+
+.section-subtitle {
+    color: var(--text-secondary);
+    font-size: 15px;
+    margin-bottom: 50px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+/* Screenshot 2026-06-11 104707.png අනුව සැකසූ Card ඩිසයින් එක */
+.card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    padding: 40px 30px;
+    border-radius: 16px;          /* වඩාත් සුමට වටකුරු දාර */
+    text-align: left;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #2c3566;       /* Hover එකේදී බෝඩර් එක දීප්තිමත් වීම */
+    box-shadow: 0 10px 30px var(--accent-glow); /* Screenshot එකේ වැනි සියුම් Glow එකක් */
+}
+
+/* රවුම් අයිකන් පසුබිම (Screenshot එකේ ඇති පරිදි) */
+.card-icon, .feature-icon {
+    font-size: 28px;
+    margin-bottom: 25px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 60px;
+    height: 60px;
+    background-color: #1a1f38;
+    border-radius: 50%;
+}
+
+.card h3, .feature-card h3 {
+    font-size: 20px;
+    color: var(--text-primary);
+    margin-bottom: 15px;
+}
+
+.card p, .feature-card p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.card-link {
+    color: var(--accent-blue);
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.card-link:hover {
+    color: #79c0ff;
+    text-decoration: underline;
+}
+
+.feature-card {
     text-align: center;
 }
 
-.login-container h2 {
-    font-size: 26px;
-    font-weight: 700;
-    color: #ffffff;
-    margin-bottom: 4px;
+/* ==========================================================================
+   5. TEACHERS SECTION
+   ========================================================================== */
+.teachers-section {
+    padding: 80px 8%;
+    text-align: center;
+    background-color: var(--bg-main);
+    border-top: 1px solid var(--border-color);
 }
 
-.login-container .subtitle {
+.teachers-main-title {
+    font-size: 32px;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+}
+
+.teachers-subtitle {
+    color: var(--text-secondary);
+    font-size: 15px;
+    margin-bottom: 50px;
+}
+
+.teachers-grid-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.teacher-premium-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    width: 100%;
+    max-width: 450px;
+    display: flex;
+    padding: 25px;
+    gap: 20px;
+    align-items: center;
+    text-align: left;
+    transition: all 0.3s ease;
+}
+
+.teacher-premium-card:hover {
+    border-color: var(--accent-blue);
+    box-shadow: 0 8px 24px var(--accent-glow);
+    transform: translateY(-3px);
+}
+
+.teacher-image-wrapper {
+    flex-shrink: 0;
+}
+
+.teacher-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--border-color);
+}
+
+.teacher-info-content h3 {
+    font-size: 18px;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.teacher-subject-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-right: 5px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.sinhala-badge { background: rgba(219, 109, 40, 0.15); color: #da7635; border: 1px solid rgba(219, 109, 40, 0.3); }
+.commerce-badge { background: rgba(56, 139, 253, 0.15); color: #58a6ff; border: 1px solid rgba(56, 139, 253, 0.3); }
+.ict-badge { background: rgba(46, 160, 67, 0.15); color: #56d364; border: 1px solid rgba(46, 160, 67, 0.3); }
+
+.teacher-description {
+    color: var(--text-secondary);
     font-size: 13px;
-    color: #58a6ff; /* Premium Accent Blue */
-    margin-bottom: 30px;
-    border-bottom: 1px solid #30363d;
-    padding-bottom: 15px;
+    line-height: 1.5;
 }
-
 
 /* ==========================================================================
-   3. ADMIN PANEL PAGE STYLES (admin-panel.html)
+   6. PROFESSIONAL FOOTER STYLES
    ========================================================================== */
-body.admin-panel-page {
+.professional-footer {
+    background-color: var(--bg-card);
+    border-top: 1px solid var(--border-color);
+    padding: 60px 8% 20px 8%;
+}
+
+.footer-top-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-brand-section .footer-tagline {
+    color: var(--text-primary);
+    font-weight: 600;
+    margin: 15px 0 5px 0;
+    font-size: 14px;
+}
+
+.footer-brand-section .footer-subtag {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.footer-links-section h3, .footer-contact-section h3 {
+    color: var(--text-primary);
+    font-size: 16px;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.footer-links-section h3 i, .footer-contact-section h3 i {
+    color: var(--accent-blue);
+    margin-right: 8px;
+}
+
+.footer-links-section ul {
+    list-style: none;
+}
+
+.footer-links-section ul li {
+    margin-bottom: 12px;
+}
+
+.footer-links-section ul li a {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.footer-links-section ul li a i {
+    font-size: 10px;
+    margin-right: 5px;
+    transition: transform 0.2s;
+}
+
+.footer-links-section ul li a:hover {
+    color: var(--accent-blue);
+}
+
+.footer-links-section ul li a:hover i {
+    transform: translateX(3px);
+}
+
+.contact-list {
+    list-style: none;
+}
+
+.contact-list li {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.contact-list li i {
+    color: var(--accent-blue);
+    width: 15px;
+}
+
+.contact-list li a {
+    color: var(--text-secondary);
+}
+
+.contact-list li a:hover {
+    color: var(--accent-blue);
+}
+
+.whatsapp-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #238636;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 5px;
+    margin-bottom: 20px;
+}
+
+.whatsapp-badge:hover {
+    background-color: #2ea043;
+}
+
+.pro-social-icons p {
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.pro-social-icons a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 36px;
+    height: 36px;
+    background-color: #161b33;
+    border: 1px solid var(--border-color);
+    color: #c9d1d9;
+    border-radius: 50%;
+    margin-right: 8px;
+    font-size: 14px;
+}
+
+.pro-social-icons a:hover {
+    color: var(--text-primary);
+    transform: translateY(-2px);
+}
+
+.pro-social-icons a.ico-fb:hover { background-color: #1877f2; border-color: #1877f2; }
+.pro-social-icons a.ico-yt:hover { background-color: #ff0000; border-color: #ff0000; }
+.pro-social-icons a.ico-tk:hover { background-color: #010101; border-color: #010101; }
+.pro-social-icons a.ico-em:hover { background-color: #ea4335; border-color: #ea4335; }
+
+.footer-credits {
+    border-top: 1px solid var(--border-color);
+    padding-top: 20px;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+/* ==========================================================================
+   7. STUDENT LOGIN & ADMIN PAGES STYLES
+   ========================================================================== */
+body.login-body-page, body.admin-login-page, body.admin-panel-page {
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    padding: 40px 20px;
-}
-
-.admin-container {
-    background: #161b22;
-    border: 1px solid #30363d;
-    padding: 40px;
-    border-radius: 12px;
-    width: 100%;
-    max-width: 550px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
-}
-
-.admin-container h2 {
-    margin-top: 0;
-    margin-bottom: 5px;
-    color: #ffffff;
-    font-size: 24px;
-    font-weight: 600;
-}
-
-.admin-container .subtitle {
-    font-size: 13px;
-    color: #58a6ff;
-    margin-bottom: 25px;
-    border-bottom: 1px solid #30363d;
-    padding-bottom: 15px;
-}
-
-
-/* ==========================================================================
-   4. STUDENT LOGIN & REGISTER STYLES (login.html & register.html)
-   ========================================================================== */
-body.login-body-page {
-    display: flex;
-    justify-content: center; /* Desktop එකේදී තිරස්ව (Horizontally) හරියටම මැදට ගැනීමට */
-    align-items: center;     /* Desktop එකේදී සිරස්ව (Vertically) හරියටම මැදට ගැනීමට */
-    min-height: 100vh;
-    background-color: #0d1117; /* පසුබිම ඒකාකාරී කළු/අළු පැහැය */
-    margin: 0;
     padding: 20px;
-    box-sizing: border-box;
-    width: 100vw;              /* මුළු තිරයේම පළල ලබා ගැනීමට */
 }
 
 .login-main-container {
     display: flex;
-    background: #161b22;
-    border: 1px solid #30363d;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
     border-radius: 16px;
     width: 100%;
-    max-width: 900px;         /* Desktop එකේදී පෙනෙන උපරිම පළල */
+    max-width: 900px;
     min-height: 550px;
     overflow: hidden;
     box-shadow: 0 15px 35px rgba(0,0,0,0.7);
-    margin: auto;             /* කාඩ් එක ස්වයංක්‍රීයව මැද තබා ගැනීමට */
+    margin: auto;
 }
 
-/* වම් පැත්තේ Branding Sidebar එක */
 .login-branding {
     flex: 1;
-    background: linear-gradient(135deg, #1f242c 0%, #0d1117 100%);
+    background: linear-gradient(135deg, #101428 0%, #0a0d1a 100%);
     padding: 45px;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    border-right: 1px solid #30363d;
-}
-
-.login-branding .brand-logo {
-    font-size: 24px;
-    font-weight: 700;
-    color: #ffffff;
-    margin-bottom: 30px;
-}
-
-.login-branding .brand-logo span {
-    color: #58a6ff;
-    margin-left: 4px;
+    border-right: 1px solid var(--border-color);
 }
 
 .login-branding h2 {
     font-size: 28px;
-    color: #ffffff;
+    color: var(--text-primary);
     margin: 0 0 15px 0;
 }
 
 .login-branding p {
-    color: #8b949e;
+    color: var(--text-secondary);
     font-size: 14px;
     line-height: 1.6;
     margin: 0 0 40px 0;
 }
 
-.branding-footer {
-    margin-top: auto;
-}
+.branding-footer { margin-top: auto; }
+.branding-footer p { margin-bottom: 12px; font-size: 13px; color: var(--text-secondary); }
 
-.branding-footer p {
-    margin-bottom: 12px;
-    font-size: 13px;
-    color: #8b949e;
-}
-
-/* Branding එක ඇතුළේ තියෙන Register/Login Button එක */
 .login-branding .signup-btn {
     display: inline-block;
     background: transparent;
-    color: #58a6ff;
-    border: 1px solid #58a6ff;
+    color: var(--accent-blue);
+    border: 1px solid var(--accent-blue);
     padding: 10px 20px;
     border-radius: 6px;
     font-size: 14px;
     font-weight: 500;
     text-align: center;
-    transition: all 0.3s ease;
 }
 
 .login-branding .signup-btn:hover {
@@ -191,234 +564,82 @@ body.login-body-page {
     color: #79c0ff;
 }
 
-/* දකුණු පැත්තේ Form එක තියෙන කොටස */
 .login-form-box {
     flex: 1.2;
     padding: 45px;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    background: #161b22;
+    background: var(--bg-card);
 }
 
-.login-form-box h2 {
-    font-size: 24px;
-    color: #ffffff;
-    margin: 0 0 8px 0;
-}
+.login-form-box h2 { font-size: 24px; color: var(--text-primary); margin: 0 0 8px 0; }
+.login-form-box .form-subtitle { color: var(--text-secondary); font-size: 14px; margin: 0 0 30px 0; }
 
-.login-form-box .form-subtitle {
-    color: #8b949e;
-    font-size: 14px;
-    margin: 0 0 30px 0;
-}
-
-/* ==========================================================================
-   5. SHARED FORM ELEMENTS (INPUTS, LABELS, BUTTONS & ALERTS)
-   ========================================================================== */
-.form-group, .input-group {
-    margin-bottom: 20px;
-    text-align: left; /* Inputs වම් පැත්තට පෙළගැස්වීම */
-}
-
-.form-group label, .input-group label {
-    display: block;
-    margin-bottom: 8px;
-    font-size: 14px;
-    color: #8b949e;
-    font-weight: 500;
-}
-
-/* Text Inputs, Select Dropdowns, Textareas පොදුවේ ස්ටයිල් කිරීම */
-.form-group input, 
-.form-group select, 
-.form-group textarea,
-.input-group input {
+.login-container, .admin-container {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    padding: 40px;
+    border-radius: 12px;
     width: 100%;
-    padding: 12px;
-    border-radius: 6px;
-    border: 1px solid #30363d;
-    background: #0d1117;
-    color: #c9d1d9;
-    font-size: 14px;
-    font-family: 'Poppins', sans-serif;
-    box-sizing: border-box;
-    transition: border-color 0.3s, box-shadow 0.3s;
-}
-
-.form-group input:focus, 
-.form-group select:focus, 
-.form-group textarea:focus,
-.input-group input:focus {
-    outline: none;
-    border-color: #58a6ff;
-    box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.15);
-}
-
-/* Dropdown Options පැහැදිලිව කළු පසුබිමක පෙනීමට */
-.form-group select option {
-    background: #161b22;
-    color: #c9d1d9;
-}
-
-/* Password පේළියේ 'Forgot Link' එක සකස් කිරීම */
-.password-label-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.forgot-link {
-    font-size: 12px;
-    color: #58a6ff;
-}
-
-.forgot-link:hover {
-    text-decoration: underline;
-}
-
-/* Remember Me Checkbox එක */
-.remember-me {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 25px;
-}
-
-.remember-me input[type="checkbox"] {
-    accent-color: #238636;
-    cursor: pointer;
-    width: 16px;
-    height: 16px;
-}
-
-.remember-me label {
-    font-size: 13px;
-    color: #8b949e;
-    cursor: pointer;
-    margin: 0;
-}
-
-/* Premium GitHub Green Submit Buttons (සියලුම Forms වල බටන් සඳහා) */
-.login-container button[type="submit"],
-.submit-btn,
-.login-submit-btn {
-    background: #238636;
-    color: white;
-    border: 1px solid rgba(240,246,252,0.1);
-    padding: 14px;
-    width: 100%;
-    border-radius: 6px;
-    font-size: 16px;
-    font-weight: 600;
-    font-family: 'Poppins', sans-serif;
-    cursor: pointer;
-    transition: background 0.2s ease;
-    box-shadow: 0 4px 15px rgba(35, 134, 54, 0.2);
-    display: block;
-    margin-top: 10px;
-}
-
-.login-container button[type="submit"]:hover,
-.submit-btn:hover,
-.login-submit-btn:hover {
-    background: #2ea043;
-}
-
-/* Mobile Devices වලදී පමණක් පෙනෙන Footer Links */
-.form-footer-mobile {
-    display: none;
-    text-align: center;
-    margin-top: 25px;
-    font-size: 14px;
-    color: #8b949e;
-}
-
-.form-footer-mobile a {
-    color: #58a6ff;
-    font-weight: 500;
-}
-
-.form-footer-mobile a:hover {
-    text-decoration: underline;
-}
-
-/* Alerts (Success / Error මැසේජ් කොටස්) */
-.alert, #loginAlert {
-    padding: 12px;
-    border-radius: 6px;
-    margin-bottom: 20px;
-    font-size: 14px;
+    max-width: 450px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
     text-align: center;
 }
+.admin-container { max-width: 550px; text-align: left; }
+.login-container h2, .admin-container h2 { color: var(--text-primary); margin-bottom: 4px; font-size: 24px; }
+.login-container .subtitle, .admin-container .subtitle { font-size: 13px; color: var(--accent-blue); margin-bottom: 25px; border-bottom: 1px solid var(--border-color); padding-bottom: 15px; }
+
+.form-group, .input-group { margin-bottom: 20px; text-align: left; }
+.form-group label, .input-group label { display: block; margin-bottom: 8px; font-size: 14px; color: var(--text-secondary); font-weight: 500; }
+
+.form-group input, .form-group select, .form-group textarea, .input-group input {
+    width: 100%; padding: 12px; border-radius: 6px; border: 1px solid var(--border-color); background: var(--bg-main); color: #c9d1d9; font-size: 14px; font-family: inherit; box-sizing: border-box; transition: all 0.3s;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus, .input-group input:focus {
+    outline: none; border-color: var(--accent-blue); box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.15);
+}
+.form-group select option { background: var(--bg-card); color: #c9d1d9; }
+
+.password-label-row { display: flex; justify-content: space-between; align-items: center; }
+.forgot-link { font-size: 12px; color: var(--accent-blue); }
+.forgot-link:hover { text-decoration: underline; }
+
+.remember-me { display: flex; align-items: center; gap: 8px; margin-bottom: 25px; }
+.remember-me input[type="checkbox"] { accent-color: #238636; cursor: pointer; width: 16px; height: 16px; }
+.remember-me label { font-size: 13px; color: var(--text-secondary); cursor: pointer; }
+
+.login-container button[type="submit"], .submit-btn, .login-submit-btn {
+    background: #238636; color: white; border: 1px solid rgba(240,246,252,0.1); padding: 14px; width: 100%; border-radius: 6px; font-size: 16px; font-weight: 600; cursor: pointer; transition: background 0.2s; box-shadow: 0 4px 15px rgba(35, 134, 54, 0.2); display: block; margin-top: 10px; font-family: inherit;
+}
+.login-container button[type="submit"]:hover, .submit-btn:hover, .login-submit-btn:hover { background: #2ea043; }
+
+.form-footer-mobile { display: none; text-align: center; margin-top: 25px; font-size: 14px; color: var(--text-secondary); }
+.form-footer-mobile a { color: var(--accent-blue); font-weight: 500; }
+
+.alert, #loginAlert { padding: 12px; border-radius: 6px; margin-bottom: 20px; font-size: 14px; text-align: center; }
 .alert.success { background: rgba(46, 160, 67, 0.15); color: #56d364; border: 1px solid #2ea043; }
 .alert.error, #loginAlert { background: rgba(248, 81, 73, 0.15); color: #ff7b72; border: 1px solid #f85149; }
 
-
 /* ==========================================================================
-   6. RESPONSIVE MEDIA QUERIES (ජංගම දුරකථන සඳහා මැදට කිරීම සහ හැඩගැසීම)
+   8. RESPONSIVE MEDIA QUERIES
    ========================================================================== */
+@media (max-width: 992px) {
+    nav { padding: 20px 4%; }
+    .hero { flex-direction: column; text-align: center; padding: 40px 4%; gap: 30px; }
+    .hero-text p { margin: 0 auto 35px auto; }
+}
+
 @media (max-width: 768px) {
-    /* ප්‍රධාන Container එක මොබයිල් තිරයේ හරියටම මැදට ගැනීම */
-    body.login-body-page {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        min-height: 100vh;
-        padding: 15px;
-    }
-
-    .login-main-container {
-        flex-direction: column;
-        width: 100%;
-        max-width: 440px; /* ෆෝන් එකේ බොක්ස් එක ලස්සනට පෙනෙන උපරිම පළල */
-        margin: 0 auto;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
+    nav ul { display: none; } 
+    .hero-text h1 { font-size: 32px; }
+    .hero-text h1 .highlight { font-size: 24px; }
+    .subjects h2, .features h2, .teachers-main-title { font-size: 26px; }
     
-    /* Branding කොටස (Register Now බටන් එක තියෙන කොටස) මැදට කිරීම */
-    .login-branding {
-        width: 100%;
-        padding: 35px 20px;
-        text-align: center;
-        align-items: center;
-        justify-content: center;
-        border-right: none;
-        border-bottom: 1px solid #30363d; /* කොටස් දෙක වෙන් කරන්න මැදින් ඉරක් */
-    }
-
-    .login-branding .brand-logo {
-        margin-bottom: 15px;
-    }
-
-    .login-branding p {
-        margin-bottom: 25px;
-    }
-    
-    /* Login Form එක තියෙන කොටස සහ එහි inputs මැදට කිරීම */
-    .login-form-box {
-        width: 100%;
-        padding: 35px 20px;
-        align-items: stretch; /* Inputs තිරයේ පළලට ලස්සනට හැඩගැසීමට */
-    }
-
-    .login-form-box h2, 
-    .login-form-box .form-subtitle {
-        text-align: center; /* Heading එක මැදට කිරීම */
-    }
-    
-    /* Mobile එකේදී පමණක් පෙන්වන Register Link එක */
-    .form-footer-mobile {
-        display: block;
-        text-align: center;
-        margin-top: 25px;
-    }
-    
-    /* Admin සහ අනෙක් Containers මොබයිල් තිරයට ගැළපීම */
-    .admin-container, .login-container {
-        padding: 30px 20px;
-        width: 100%;
-    }
+    .login-main-container { flex-direction: column; max-width: 440px; margin: 0 auto; }
+    .login-branding { display: none; }
+    .login-form-box { width: 100%; padding: 35px 20px; }
+    .login-form-box h2, .login-form-box .form-subtitle { text-align: center; }
+    .form-footer-mobile { display: block; }
+    .admin-container, .login-container { padding: 30px 20px; width: 100%; }
 }
